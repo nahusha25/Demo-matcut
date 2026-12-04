@@ -16,7 +16,7 @@ export const ProductShowcase: React.FC<ProductShowcaseProps> = ({
   const otherCats = PRODUCT_CATEGORIES.slice(2);
 
   return (
-    <section className="bg-[#f3f4f6] py-16 lg:py-20">
+    <section className="bg-[#dfe3e8] py-16 lg:py-20">
       <div className="container-x">
         <div className="mb-10 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
           <div>
@@ -45,7 +45,7 @@ export const ProductShowcase: React.FC<ProductShowcaseProps> = ({
           {featuredCats.map((cat) => (
             <div
               key={cat.id}
-              className="group grid overflow-hidden rounded-xl border border-gray-200 bg-white transition-all hover:border-[#1c4e80] hover:shadow-lg sm:grid-cols-12"
+              className="group grid overflow-hidden rounded-xl border border-[#b8bec5] bg-[#eceef1] transition-all hover:border-[#1c4e80] hover:shadow-lg sm:grid-cols-12"
             >
               <div className="flex items-center justify-center border-b border-gray-100 bg-white p-6 sm:col-span-5 sm:border-b-0 sm:border-r">
                 <img
@@ -104,7 +104,7 @@ export const ProductShowcase: React.FC<ProductShowcaseProps> = ({
           {otherCats.map((cat) => (
             <div
               key={cat.id}
-              className="group relative flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white transition-all hover:-translate-y-0.5 hover:border-[#1c4e80] hover:shadow-md"
+              className="group relative flex flex-col overflow-hidden rounded-xl border border-[#b8bec5] bg-[#eceef1] transition-all hover:-translate-y-0.5 hover:border-[#1c4e80] hover:shadow-md"
             >
               <div className="h-1 w-full bg-transparent transition-colors group-hover:bg-[#f4cb63]" />
               <div className="flex h-40 items-center justify-center border-b border-gray-100 bg-white p-4">

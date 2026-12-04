@@ -24,8 +24,8 @@ export const TestimonialsGrid: React.FC<TestimonialsGridProps> = ({
           key={t.id}
           className={`flex flex-col justify-between rounded-xl border p-6 ${
             isHome
-              ? 'border-gray-200 bg-[#f3f4f6]'
-              : 'border-slate-200 bg-white shadow-xs'
+              ? 'border-[#b8bec5] bg-[#dfe3e8]'
+              : 'border-[#b8bec5] bg-[#eceef1] shadow-xs'
           }`}
         >
           <div>
@@ -85,7 +85,7 @@ export const TestimonialsGrid: React.FC<TestimonialsGridProps> = ({
   }
 
   return (
-    <section className="border-b border-gray-200 bg-white py-16">
+    <section className="border-b border-[#b8bec5] bg-[#eceef1] py-16">
       <div className="container-x">
         <div className="mb-10 text-center">
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#1c4e80]">

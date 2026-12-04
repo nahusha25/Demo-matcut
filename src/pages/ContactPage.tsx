@@ -79,7 +79,7 @@ export const ContactPage: React.FC = () => {
         <div className="grid gap-8 lg:grid-cols-12">
           {/* Info Panel — gracefully renders only populated contact fields */}
           <div className="space-y-6 lg:col-span-5">
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+            <div className="rounded-2xl border border-[#b8bec5] bg-[#eceef1] p-6 shadow-xs">
               <h2 className="text-lg font-bold text-slate-900">
                 Engineering Desk
               </h2>
@@ -151,7 +151,7 @@ export const ContactPage: React.FC = () => {
           </div>
 
           {/* Inquiry Form */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8 lg:col-span-7">
+          <div className="rounded-2xl border border-[#b8bec5] bg-[#eceef1] p-6 shadow-xs sm:p-8 lg:col-span-7">
             {sent ? (
               <div className="py-10 text-center">
                 <CheckCircle2 className="mx-auto mb-3 h-12 w-12 text-emerald-600" />

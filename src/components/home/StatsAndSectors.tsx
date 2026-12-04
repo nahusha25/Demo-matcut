@@ -17,7 +17,7 @@ export const StatsAndSectors: React.FC<StatsAndSectorsProps> = ({
 }) => {
   if (section === 'stats') {
     return (
-      <section className="border-b border-gray-200 bg-[#f3f4f6] py-14">
+      <section className="border-b border-[#b8bec5] bg-[#dfe3e8] py-14">
         <div className="container-x">
           <div className="mb-8 flex flex-col items-start justify-between gap-2 sm:flex-row sm:items-end">
             <div>
@@ -58,7 +58,7 @@ export const StatsAndSectors: React.FC<StatsAndSectorsProps> = ({
   }
 
   return (
-    <section className="bg-white py-16">
+    <section className="bg-[#dfe3e8] py-16">
       <div className="container-x">
         <div className="mb-8 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
           <div>

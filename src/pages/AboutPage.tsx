@@ -63,7 +63,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenQuote }) => {
             {INFRASTRUCTURE_HIGHLIGHTS.map((h) => (
               <div
                 key={h.label}
-                className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs"
+                className="rounded-2xl border border-[#b8bec5] bg-[#eceef1] p-5 shadow-xs"
               >
                 <Building2 className="mb-2 h-5 w-5 text-[#1c4e80]" />
                 <p className="text-2xl font-extrabold text-slate-900">{h.value}</p>

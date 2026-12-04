@@ -118,7 +118,7 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-white shadow-xs">
+    <header className="sticky top-0 z-50 bg-[#eceef1] shadow-xs">
       {/* Top Utility Bar */}
       <div className="hidden border-b border-white/10 bg-[#2a2d32] text-gray-200 lg:block">
         <div className="container-x flex h-9 items-center justify-between text-xs">
@@ -145,7 +145,7 @@ export const Header: React.FC<HeaderProps> = ({
       </div>
 
       {/* Row 1: Logo | Search Bar | Request Quote */}
-      <div className="border-b border-gray-200 bg-white">
+      <div className="border-b border-[#c9ced4] bg-[#eceef1]">
         <div className="container-x flex min-h-[68px] items-center justify-between gap-4 py-2.5 lg:grid lg:grid-cols-[auto_1fr_auto] lg:gap-8">
           <button
             type="button"
@@ -258,7 +258,7 @@ export const Header: React.FC<HeaderProps> = ({
       </div>
 
       {/* Row 2: Horizontal Navigation Bar */}
-      <div className="hidden border-b border-gray-200 bg-white lg:block">
+      <div className="hidden border-b border-[#c9ced4] bg-[#dfe3e8] lg:block">
         <div className="container-x flex h-12 items-center justify-between">
           <nav className="flex items-center gap-1" aria-label="Primary">
             {NAV_ITEMS.map((item) => {

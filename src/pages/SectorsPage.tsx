@@ -26,7 +26,7 @@ export const SectorsPage: React.FC<SectorsPageProps> = ({ onOpenQuote }) => {
           {SECTORS_LIST.map((sec) => (
             <div
               key={sec.id}
-              className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition-all hover:-translate-y-0.5 hover:border-[#9ab9db] hover:shadow-md"
+              className="flex flex-col justify-between rounded-2xl border border-[#b8bec5] bg-[#eceef1] p-6 shadow-xs transition-all hover:-translate-y-0.5 hover:border-[#9ab9db] hover:shadow-md"
             >
               <div>
                 <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#eef4fa] text-[#1c4e80]">

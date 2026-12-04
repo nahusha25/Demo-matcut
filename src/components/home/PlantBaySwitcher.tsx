@@ -18,7 +18,7 @@ export const PlantBaySwitcher: React.FC<PlantBaySwitcherProps> = ({
   );
 
   return (
-    <section className="border-y border-gray-200 bg-white py-16 lg:py-20">
+    <section className="border-y border-[#b8bec5] bg-[#eceef1] py-16 lg:py-20">
       <div className="container-x">
         <div className="mb-8 flex flex-col items-start justify-between gap-4 lg:flex-row lg:items-end">
           <div>
@@ -68,7 +68,7 @@ export const PlantBaySwitcher: React.FC<PlantBaySwitcherProps> = ({
           {deptMachines.slice(0, 4).map((m) => (
             <div
               key={m.id}
-              className="animate-fade-in flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-[#f3f4f6] sm:flex-row"
+              className="animate-fade-in flex flex-col overflow-hidden rounded-xl border border-[#b8bec5] bg-[#dfe3e8] sm:flex-row"
             >
               <div className="h-48 w-full shrink-0 bg-white sm:h-auto sm:w-48">
                 <img

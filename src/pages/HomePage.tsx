@@ -18,7 +18,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   onOpenQuote,
 }) => {
   return (
-    <div className="bg-white">
+    <div className="bg-[#dfe3e8]">
       <HeroSection onNavigate={onNavigate} onOpenQuote={onOpenQuote} />
       <CustomerMarquee />
       <ProductShowcase onNavigate={onNavigate} onOpenQuote={onOpenQuote} />

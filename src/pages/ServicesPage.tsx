@@ -26,7 +26,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenQuote }) => {
           {SERVICES_LIST.map((srv, idx) => (
             <div
               key={srv.id}
-              className="grid items-center gap-8 overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-xs lg:grid-cols-12 lg:p-8"
+              className="grid items-center gap-8 overflow-hidden rounded-2xl border border-[#b8bec5] bg-[#eceef1] p-6 shadow-xs lg:grid-cols-12 lg:p-8"
             >
               <div
                 className={`flex h-64 items-center justify-center rounded-xl border border-slate-100 bg-slate-50 p-4 lg:col-span-5 ${

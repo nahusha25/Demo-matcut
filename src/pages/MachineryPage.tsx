@@ -57,7 +57,7 @@ export const MachineryPage: React.FC = () => {
           {machines.map((m) => (
             <div
               key={m.id}
-              className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs sm:flex-row"
+              className="flex flex-col overflow-hidden rounded-2xl border border-[#b8bec5] bg-[#eceef1] shadow-xs sm:flex-row"
             >
               <div className="flex h-56 w-full shrink-0 items-center justify-center bg-slate-100 sm:h-auto sm:w-52">
                 <img
@@ -94,7 +94,7 @@ export const MachineryPage: React.FC = () => {
         </div>
 
         {/* Complete Master List of Machines (Page 16) */}
-        <div className="mt-14 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+        <div className="mt-14 rounded-2xl border border-[#b8bec5] bg-[#eceef1] p-6 shadow-xs sm:p-8">
           <div className="mb-6 flex items-center gap-2.5">
             <Factory className="h-6 w-6 text-[#1c4e80]" />
             <div>

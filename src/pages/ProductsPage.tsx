@@ -68,9 +68,9 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
           {visibleCategories.map((cat) => (
             <section
               key={cat.id}
-              className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs"
+              className="overflow-hidden rounded-2xl border border-[#b8bec5] bg-[#eceef1] shadow-xs"
             >
-              <div className="border-b border-slate-200 bg-slate-50/70 p-6 sm:p-8">
+              <div className="border-b border-slate-200 bg-[#dfe3e8] p-6 sm:p-8">
                 <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
                   <div>
                     <span className="inline-flex items-center gap-1.5 rounded-md bg-[#dde9f5] px-2.5 py-1 text-xs font-bold text-[#153b61]">
@@ -111,7 +111,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                 {cat.subProducts.map((sub) => (
                   <div
                     key={sub.name}
-                    className="flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition-shadow hover:shadow-md"
+                    className="flex flex-col overflow-hidden rounded-xl border border-[#b8bec5] bg-[#eceef1] transition-shadow hover:shadow-md"
                   >
                     <div className="flex h-48 items-center justify-center border-b border-slate-100 bg-slate-50 p-4">
                       <img
