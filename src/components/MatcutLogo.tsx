@@ -13,49 +13,55 @@ export const MatcutLogo: React.FC<MatcutLogoProps> = ({
 }) => {
   return (
     <div className={`inline-flex items-center gap-2.5 ${className}`}>
-      <svg
-        viewBox="0 0 64 64"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className="h-10 w-10 shrink-0"
-        aria-hidden="true"
+      <div
+        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-md ${
+          dark ? 'bg-white p-1 shadow-xs' : ''
+        }`}
       >
-        {/* Outer M frame */}
-        <path
-          d="M10 54V12L32 34L54 12V54"
-          stroke={dark ? '#f4cb63' : '#1c4e80'}
-          strokeWidth="5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        {/* Inverted triangle accent from PDF logo */}
-        <path
-          d="M16 10H48L32 28L16 10Z"
-          stroke={dark ? '#9ca0a5' : '#6b7280'}
-          strokeWidth="3.5"
-          strokeLinejoin="round"
-          fill={dark ? 'rgba(244,203,99,0.18)' : 'rgba(244,203,99,0.28)'}
-        />
-        {/* Center vertical stem */}
-        <path
-          d="M32 34V54M22 40H42"
-          stroke={dark ? '#ffffff' : '#1c4e80'}
-          strokeWidth="4.5"
-          strokeLinecap="round"
-        />
-      </svg>
+        <svg
+          viewBox="0 0 64 64"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          className="h-full w-full"
+          aria-hidden="true"
+        >
+          {/* Inverted triangle at top (original periwinkle-blue) */}
+          <path
+            d="M16 11H48L32 29L16 11Z"
+            stroke="#7982c2"
+            strokeWidth="4"
+            strokeLinejoin="round"
+            fill="rgba(121,130,194,0.14)"
+          />
+          {/* Outer M frame (original royal blue) */}
+          <path
+            d="M11 53V13L32 34L53 13V53"
+            stroke="#23398d"
+            strokeWidth="4.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          {/* Center vertical stem & crossbar */}
+          <path
+            d="M32 34V53M22 40H42"
+            stroke="#23398d"
+            strokeWidth="4.2"
+            strokeLinecap="round"
+          />
+        </svg>
+      </div>
       {showText && (
         <div className="flex flex-col leading-none">
           <span
             className={`text-lg font-extrabold tracking-tight sm:text-xl ${
-              dark ? 'text-white' : 'text-[#1c4e80]'
+              dark ? 'text-white' : 'text-[#23398d]'
             }`}
           >
             MATCUT
           </span>
           <span
             className={`text-[10px] font-semibold tracking-[0.22em] uppercase ${
-              dark ? 'text-[#f4cb63]' : 'text-[#4b5563]'
+              dark ? 'text-blue-200' : 'text-[#4b5563]'
             }`}
           >
             SOLUTIONS
