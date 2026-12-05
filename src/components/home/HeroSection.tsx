@@ -1,7 +1,8 @@
 import React from 'react';
-import { ArrowRight, ShieldCheck } from 'lucide-react';
+import { ArrowRight, CheckCircle2, ShieldCheck } from 'lucide-react';
 import type { PageRoute } from '../Header';
 import { COMPANY_INFO } from '../../data/company';
+import { PRODUCT_CATEGORIES } from '../../data/products';
 
 interface HeroSectionProps {
   onNavigate: (page: PageRoute, categorySlug?: string) => void;
@@ -13,138 +14,127 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   onOpenQuote,
 }) => {
   return (
-    <section className="relative overflow-hidden bg-[#1e2126] text-white">
-      {/* Subtle MAT-CUT Tooling Backdrop */}
-      <div className="absolute inset-0">
-        <img
-          src="/images/pdf/img_48_598x724.jpg"
-          alt=""
-          className="h-full w-full scale-105 object-cover object-center opacity-15 grayscale"
-        />
-        <div className="absolute inset-0 bg-[#1e2126]/88" />
-      </div>
+    <section className="relative overflow-hidden border-b border-[#b8bec5] bg-[#eceef1]">
+      {/* Right-side MAT-CUT Cover Architectural Accent */}
+      <div
+        className="pointer-events-none absolute inset-y-0 right-0 hidden w-[44%] bg-[#1c4e80] lg:block"
+        style={{ clipPath: 'polygon(14% 0, 100% 0, 100% 100%, 0% 100%)' }}
+      />
+      <div
+        className="pointer-events-none absolute bottom-0 right-0 hidden h-56 w-56 bg-[#f4cb63] lg:block"
+        style={{ clipPath: 'polygon(100% 0, 100% 100%, 0 100%)' }}
+      />
 
-      {/* Precision CAD Blueprint Grid */}
-      <div className="bg-cad-grid absolute inset-0" />
-
-      {/* Diagonal Gold & Steel-Grey Architectural Geometry */}
-      <svg
-        className="pointer-events-none absolute -right-16 top-0 h-full w-[520px] opacity-20"
-        viewBox="0 0 500 600"
-        fill="none"
-        aria-hidden="true"
-      >
-        <polygon points="180,0 500,0 500,600 40,600" fill="#9ca0a5" fillOpacity="0.14" />
-        <polygon points="330,220 500,220 500,600 210,600" fill="#1c4e80" fillOpacity="0.35" />
-        <polygon points="410,330 500,330 500,520 350,520" fill="#f4cb63" fillOpacity="0.4" />
-      </svg>
-
-      <div className="container-x relative py-14 lg:py-20">
-        <div className="grid items-center gap-12 lg:grid-cols-12">
-          {/* Left Editorial Column */}
+      <div className="container-x relative py-12 lg:py-16">
+        <div className="grid items-center gap-10 lg:grid-cols-12">
+          {/* Left Light-Steel Editorial Column */}
           <div className="space-y-6 lg:col-span-6">
-            <div className="inline-flex items-center gap-2.5 border-l-2 border-[#f4cb63] pl-3 text-xs font-bold uppercase tracking-[0.2em] text-[#f4cb63]">
+            <div className="inline-flex items-center gap-2 border-l-4 border-[#1c4e80] pl-3 text-xs font-bold uppercase tracking-[0.16em] text-[#1c4e80]">
               <ShieldCheck className="h-4 w-4" />
-              <span>{COMPANY_INFO.certification} Certified · Est. 2006</span>
+              <span>
+                {COMPANY_INFO.certification} Certified · SV Tools (2006) → MAT-CUT SOLUTIONS
+              </span>
             </div>
 
-            <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[52px] lg:leading-[1.08]">
-              Engineered for{' '}
-              <span className="text-[#f4cb63]">Micron-Level</span>{' '}
-              Precision.
+            <h1 className="text-3xl font-extrabold tracking-tight text-[#1e2126] sm:text-4xl lg:text-[46px] lg:leading-[1.1]">
+              Precision Cutting Tools, Gauges &amp; Fixtures Built to{' '}
+              <span className="text-[#1c4e80]">Plant-Floor Tolerances.</span>
             </h1>
 
-            <p className="max-w-xl text-base leading-relaxed text-gray-300 sm:text-lg">
-              From <strong className="text-white">SV Tools (2006)</strong> to{' '}
-              <strong className="text-white">MAT-CUT SOLUTIONS</strong>—we manufacture PCD, Solid Carbide (Φ0.1–25 mm), HSS, CBN, Tool Holders, Special Gauges &amp; Fixtures backed by a ₹20 Cr CNC facility.
+            <p className="max-w-xl text-sm leading-relaxed text-[#3b3f45] sm:text-base">
+              Serving <strong>~2,600 customers</strong> across <strong>23+ Indian states</strong> with ~1,000 standard and custom tools—backed by ₹20 Cr in all-new CNC machinery across a 28,500 sq.ft RCC facility.
             </p>
+
+            {/* Interactive Quick Category Jump Pills */}
+            <div>
+              <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-[#4a4e54]">
+                Quick Jump to Tooling Line:
+              </p>
+              <div className="flex flex-wrap gap-1.5">
+                {PRODUCT_CATEGORIES.map((cat) => (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => onNavigate('products', cat.slug)}
+                    className="rounded border border-[#b8bec5] bg-[#dfe3e8] px-2.5 py-1 text-xs font-bold text-[#1e2126] transition-colors hover:border-[#1c4e80] hover:bg-[#1c4e80] hover:text-white"
+                  >
+                    {cat.shortName}
+                  </button>
+                ))}
+              </div>
+            </div>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <button
                 type="button"
                 onClick={() => onNavigate('products')}
-                className="inline-flex items-center gap-2 rounded-md bg-[#f4cb63] px-6 py-3.5 text-sm font-extrabold text-[#1e2126] shadow-lg transition-all hover:bg-[#e5b53c]"
+                className="inline-flex items-center gap-2 rounded-md bg-[#1c4e80] px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-[#153b61]"
               >
-                Explore 8 Product Lines
+                Explore Interactive Catalogue
                 <ArrowRight className="h-4 w-4" />
               </button>
               <button
                 type="button"
                 onClick={() => onOpenQuote()}
-                className="inline-flex items-center gap-2 rounded-md border border-white/25 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-xs transition-colors hover:border-[#f4cb63] hover:text-[#f4cb63]"
+                className="inline-flex items-center gap-2 rounded-md border-2 border-[#1c4e80] bg-transparent px-5 py-2.5 text-sm font-bold text-[#1c4e80] transition-colors hover:bg-[#1c4e80] hover:text-white"
               >
-                Request Technical Quote
+                Request Quote
               </button>
-            </div>
-
-            <div className="grid grid-cols-3 gap-4 border-t border-white/10 pt-6 text-xs">
-              <div>
-                <p className="font-bold text-[#f4cb63]">Φ0.1 – 25 mm</p>
-                <p className="mt-0.5 text-gray-400">Solid Carbide Range</p>
-              </div>
-              <div>
-                <p className="font-bold text-white">28,500 sq.ft</p>
-                <p className="mt-0.5 text-gray-400">RCC Plant Facility</p>
-              </div>
-              <div>
-                <p className="font-bold text-white">Zoller 450 QC</p>
-                <p className="mt-0.5 text-gray-400">100% Optical Check</p>
-              </div>
             </div>
           </div>
 
-          {/* Right: Studio Precision Tooling Showcase */}
+          {/* Right Framed Studio Showcase over the Blue/Gold Geometry */}
           <div className="lg:col-span-6">
-            <div className="overflow-hidden rounded-xl border border-white/15 bg-[#181b1f] shadow-2xl">
-              <div className="relative overflow-hidden bg-[#181b1f]">
+            <div className="overflow-hidden rounded-xl border border-[#153b61] bg-[#1e2126] shadow-2xl">
+              <div className="relative">
                 <img
                   src="/images/hero-tools.jpg"
                   alt="MAT-CUT SOLUTIONS Precision Cutting Tools"
                   className="h-64 w-full object-cover object-center sm:h-80"
                 />
-                <div className="pointer-events-none absolute inset-0 shadow-[inset_0_0_45px_rgba(24,27,31,0.55)]" />
-                <span className="absolute right-4 top-4 rounded bg-[#f4cb63] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#1e2126]">
-                  ISO 9001:2015
+                <span className="absolute left-4 top-4 rounded bg-[#f4cb63] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#1e2126]">
+                  Φ0.1 – 25 mm Carbide &amp; PCD
                 </span>
               </div>
 
-              <div className="grid grid-cols-3 divide-x divide-white/10 border-t border-white/10 bg-[#22252a] text-center">
-                <div className="px-3 py-3.5">
-                  <p className="text-xs font-bold text-[#f4cb63]">PCD &amp; CBN</p>
-                  <p className="mt-0.5 text-[11px] text-gray-400">Wire EDM Profiled</p>
+              <div className="grid grid-cols-2 divide-x divide-y divide-white/10 border-t border-white/10 bg-[#2a2d32] text-left sm:grid-cols-4 sm:divide-y-0">
+                <div className="px-3.5 py-3">
+                  <p className="font-['JetBrains_Mono',monospace] text-sm font-bold text-[#f4cb63]">
+                    2006
+                  </p>
+                  <p className="text-[11px] text-gray-300">Established</p>
                 </div>
-                <div className="px-3 py-3.5">
-                  <p className="text-xs font-bold text-white">Solid Carbide</p>
-                  <p className="mt-0.5 text-[11px] text-gray-400">Φ0.1 mm – 25 mm</p>
+                <div className="px-3.5 py-3">
+                  <p className="font-['JetBrains_Mono',monospace] text-sm font-bold text-white">
+                    ~1,000
+                  </p>
+                  <p className="text-[11px] text-gray-300">Products</p>
                 </div>
-                <div className="px-3 py-3.5">
-                  <p className="text-xs font-bold text-white">Gauges &amp; Fixtures</p>
-                  <p className="mt-0.5 text-[11px] text-gray-400">5-Axis &amp; Zoller QC</p>
+                <div className="px-3.5 py-3">
+                  <p className="font-['JetBrains_Mono',monospace] text-sm font-bold text-white">
+                    60–70
+                  </p>
+                  <p className="text-[11px] text-gray-300">Specialists</p>
+                </div>
+                <div className="px-3.5 py-3">
+                  <p className="font-['JetBrains_Mono',monospace] text-sm font-bold text-white">
+                    23+ States
+                  </p>
+                  <p className="text-[11px] text-gray-300">Pan-India</p>
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-      </div>
 
-      {/* Anchored 4-Column Metric Bar */}
-      <div className="border-t border-white/10 bg-[#181b1f]">
-        <div className="container-x grid grid-cols-2 divide-x divide-white/10 lg:grid-cols-4">
-          <div className="px-4 py-5 sm:px-6">
-            <p className="text-2xl font-extrabold text-[#f4cb63]">20+ Years</p>
-            <p className="mt-0.5 text-xs text-gray-400">Founded 2006 (SV Tools → MAT-CUT)</p>
-          </div>
-          <div className="px-4 py-5 sm:px-6">
-            <p className="text-2xl font-extrabold text-white">~1,000 Products</p>
-            <p className="mt-0.5 text-xs text-gray-400">PCD, Carbide, HSS, CBN, Gauges</p>
-          </div>
-          <div className="px-4 py-5 sm:px-6">
-            <p className="text-2xl font-extrabold text-white">~2,600 Customers</p>
-            <p className="mt-0.5 text-xs text-gray-400">Across 23+ Indian States</p>
-          </div>
-          <div className="px-4 py-5 sm:px-6">
-            <p className="text-2xl font-extrabold text-white">₹20 Cr Plant</p>
-            <p className="mt-0.5 text-xs text-gray-400">1,750 sq.mtr / 28,500 sq.ft RCC</p>
+            <div className="mt-3 flex flex-wrap items-center justify-end gap-4 text-xs font-semibold text-[#1e2126] lg:text-white">
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="h-3.5 w-3.5 text-[#f4cb63]" />
+                All products sold as advertised
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="h-3.5 w-3.5 text-[#f4cb63]" />
+                Zoller 450 &amp; Nikon QC
+              </span>
+            </div>
           </div>
         </div>
       </div>
