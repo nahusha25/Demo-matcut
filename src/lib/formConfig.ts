@@ -5,7 +5,7 @@
  * - Web3Forms:  'https://api.web3forms.com/submit'
  * - Custom API: 'https://api.matcutsolutions.com/inquiries'
  */
-export const FORM_ENDPOINT = '';
+export const FORM_ENDPOINT: string = '';
 
 export interface InquiryPayload {
   source: 'quote-modal' | 'contact-page';
