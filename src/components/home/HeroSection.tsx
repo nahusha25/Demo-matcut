@@ -2,12 +2,45 @@ import React from 'react';
 import { ArrowRight, CheckCircle2, ShieldCheck } from 'lucide-react';
 import type { PageRoute } from '../Header';
 import { COMPANY_INFO } from '../../data/company';
-import { PRODUCT_CATEGORIES } from '../../data/products';
 
 interface HeroSectionProps {
   onNavigate: (page: PageRoute, categorySlug?: string) => void;
   onOpenQuote: (prefillItem?: string) => void;
 }
+
+const HERO_STATS = [
+  {
+    value: '2006',
+    label: 'YEAR FOUNDED',
+    sublabel: 'As SV Tools (Rebranded 2021)',
+    highlight: true,
+  },
+  {
+    value: '~1,000',
+    label: 'PRODUCTS',
+    sublabel: 'Precision Tooling SKUs',
+  },
+  {
+    value: '~2,600',
+    label: 'CUSTOMERS',
+    sublabel: 'Industrial Clients Served',
+  },
+  {
+    value: '60–70',
+    label: 'EMPLOYEES',
+    sublabel: 'Skilled Engineers & Technicians',
+  },
+  {
+    value: '23+ States',
+    label: 'STATES COVERED',
+    sublabel: 'Pan-India Supply Network',
+  },
+  {
+    value: '28,500 sq.ft',
+    label: 'PLANT AREA',
+    sublabel: '1,750 sq.mtr RCC Construction',
+  },
+];
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
   onNavigate,
@@ -21,7 +54,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         style={{ clipPath: 'polygon(14% 0, 100% 0, 100% 100%, 0% 100%)' }}
       />
       <div
-        className="pointer-events-none absolute bottom-0 right-0 hidden h-56 w-56 bg-[#f4cb63] lg:block"
+        className="pointer-events-none absolute bottom-16 right-0 hidden h-52 w-52 bg-[#f4cb63] lg:block"
         style={{ clipPath: 'polygon(100% 0, 100% 100%, 0 100%)' }}
       />
 
@@ -45,26 +78,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               Serving <strong>~2,600 customers</strong> across <strong>23+ Indian states</strong> with ~1,000 standard and custom tools—backed by ₹20 Cr in all-new CNC machinery across a 28,500 sq.ft RCC facility.
             </p>
 
-            {/* Tooling Line Direct Links (clean typographic grid, no pill clutter) */}
-            <div className="border-t border-[#c9ced4] pt-4">
-              <p className="mb-2.5 text-[11px] font-bold uppercase tracking-wider text-[#4a4e54]">
-                Manufacturing Divisions
-              </p>
-              <div className="grid grid-cols-2 gap-x-6 gap-y-1.5 sm:grid-cols-4">
-                {PRODUCT_CATEGORIES.map((cat) => (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    onClick={() => onNavigate('products', cat.slug)}
-                    className="text-left text-xs font-bold text-[#1e2126] transition-colors hover:text-[#1c4e80] hover:underline"
-                  >
-                    {cat.shortName}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-3 pt-2">
               <button
                 type="button"
                 onClick={() => onNavigate('products')}
@@ -83,7 +97,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </div>
           </div>
 
-          {/* Right Framed Studio Showcase over the Blue/Gold Geometry */}
+          {/* Right Framed Studio Showcase */}
           <div className="lg:col-span-6">
             <div className="overflow-hidden rounded-xl border border-[#153b61] bg-[#1e2126] shadow-2xl">
               <div className="relative">
@@ -95,33 +109,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <span className="absolute left-4 top-4 rounded bg-[#f4cb63] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#1e2126]">
                   Φ0.1 – 25 mm Carbide &amp; PCD
                 </span>
-              </div>
-
-              <div className="grid grid-cols-2 divide-x divide-y divide-white/10 border-t border-white/10 bg-[#2a2d32] text-left sm:grid-cols-4 sm:divide-y-0">
-                <div className="px-3.5 py-3">
-                  <p className="font-['JetBrains_Mono',monospace] text-sm font-bold text-[#f4cb63]">
-                    2006
-                  </p>
-                  <p className="text-[11px] text-gray-300">Established</p>
-                </div>
-                <div className="px-3.5 py-3">
-                  <p className="font-['JetBrains_Mono',monospace] text-sm font-bold text-white">
-                    ~1,000
-                  </p>
-                  <p className="text-[11px] text-gray-300">Products</p>
-                </div>
-                <div className="px-3.5 py-3">
-                  <p className="font-['JetBrains_Mono',monospace] text-sm font-bold text-white">
-                    60–70
-                  </p>
-                  <p className="text-[11px] text-gray-300">Specialists</p>
-                </div>
-                <div className="px-3.5 py-3">
-                  <p className="font-['JetBrains_Mono',monospace] text-sm font-bold text-white">
-                    23+ States
-                  </p>
-                  <p className="text-[11px] text-gray-300">Pan-India</p>
-                </div>
               </div>
             </div>
 
@@ -136,6 +123,27 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               </span>
             </div>
           </div>
+        </div>
+      </div>
+
+      {/* Full-Width Dark 6-Column Overview Bar */}
+      <div className="relative border-t border-white/10 bg-[#16191f] text-white">
+        <div className="container-x grid grid-cols-2 divide-x divide-y divide-white/10 sm:grid-cols-3 lg:grid-cols-6 lg:divide-y-0">
+          {HERO_STATS.map((stat) => (
+            <div key={stat.label} className="px-4 py-4 sm:px-5">
+              <p
+                className={`text-xl font-extrabold tracking-tight sm:text-2xl ${
+                  stat.highlight ? 'text-[#f4cb63]' : 'text-white'
+                }`}
+              >
+                {stat.value}
+              </p>
+              <p className="mt-1 text-[11px] font-bold uppercase tracking-wider text-gray-300">
+                {stat.label}
+              </p>
+              <p className="mt-0.5 text-[11px] text-gray-400">{stat.sublabel}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>
