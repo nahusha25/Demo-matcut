@@ -17,27 +17,27 @@ export const StatsAndSectors: React.FC<StatsAndSectorsProps> = ({
 }) => {
   if (section === 'stats') {
     return (
-      <section className="border-b border-[#b8bec5] bg-[#dfe3e8] py-14">
+      <section className="border-b border-gray-200 bg-white py-14">
         <div className="container-x">
           <div className="mb-8 flex flex-col items-start justify-between gap-2 sm:flex-row sm:items-end">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#1c4e80]">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#1c4e80]">
                 Company Overview
               </p>
               <h2 className="mt-1 text-2xl font-extrabold text-gray-900">
-                Proven Industrial Scale Since 2006
+                Industrial Scale Since 2006
               </h2>
             </div>
             <button
               type="button"
               onClick={() => onNavigate('about')}
-              className="text-sm font-semibold text-[#1c4e80] hover:text-[#153b61]"
+              className="text-sm font-bold text-[#1c4e80] hover:underline"
             >
               Read Company Story →
             </button>
           </div>
 
-          <div className="grid divide-y divide-gray-300 border-y border-gray-300 sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-6">
+          <div className="grid divide-y divide-gray-200 border-y border-gray-200 sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-6">
             {COMPANY_STATS.map((stat) => (
               <div key={stat.label} className="px-4 py-6 first:pl-0 last:pr-0">
                 <p className="text-[11px] font-bold uppercase tracking-wider text-gray-500">
@@ -58,52 +58,51 @@ export const StatsAndSectors: React.FC<StatsAndSectorsProps> = ({
   }
 
   return (
-    <section className="bg-[#dfe3e8] py-16">
+    <section className="bg-white py-16 lg:py-20">
       <div className="container-x">
-        <div className="mb-8 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
+        <div className="mb-8 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#1c4e80]">
               Industries Served
             </p>
-            <h2 className="text-2xl font-extrabold text-gray-900">
+            <h2 className="mt-1 text-3xl font-extrabold tracking-tight text-gray-900">
               Sectors Which We Cover
             </h2>
           </div>
           <button
             type="button"
             onClick={() => onNavigate('sectors')}
-            className="text-sm font-semibold text-[#1c4e80] hover:text-[#153b61]"
+            className="text-sm font-bold text-[#1c4e80] hover:underline"
           >
             Explore all sectors →
           </button>
         </div>
 
-        <div className="grid divide-y divide-gray-200 border-y border-gray-200 md:grid-cols-2 md:divide-x">
+        {/* 1px Matrix Grid */}
+        <div className="grid gap-px overflow-hidden rounded-xl border border-gray-200 bg-gray-200 sm:grid-cols-2 lg:grid-cols-4">
           {SECTORS_LIST.map((sec) => (
-            <div
-              key={sec.id}
-              className="flex items-start justify-between gap-4 px-4 py-4 transition-colors hover:bg-[#f3f4f6]"
-            >
-              <div className="flex items-start gap-2.5">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#1c4e80]" />
-                <div>
-                  <h3 className="text-sm font-bold text-gray-900">{sec.name}</h3>
-                  <p className="mt-0.5 text-xs text-gray-600">{sec.toolingFocus}</p>
-                </div>
+            <div key={sec.id} className="bg-white p-5">
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#1c4e80]" />
+                <h3 className="text-sm font-extrabold text-gray-900">{sec.name}</h3>
               </div>
+              <p className="mt-2 text-xs leading-relaxed text-gray-600">
+                {sec.toolingFocus}
+              </p>
             </div>
           ))}
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-6 rounded-xl bg-[#1e2126] p-8 text-white md:flex-row md:items-center">
-          <div className="space-y-1.5">
+        {/* Clean High-Contrast CTA Bar */}
+        <div className="mt-12 flex flex-col items-start justify-between gap-6 rounded-xl bg-[#1c4e80] p-8 text-white md:flex-row md:items-center">
+          <div className="space-y-1">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#f4cb63]">
               Custom Tooling &amp; Reconditioning
             </p>
             <h3 className="text-xl font-extrabold sm:text-2xl">
               Need a custom PCD, Carbide, Gauge, or Fixture drawing quoted?
             </h3>
-            <p className="text-sm text-gray-300">
+            <p className="text-sm text-blue-100">
               Share your part drawing or tool specification and our engineers will respond with a technical proposal.
             </p>
           </div>
@@ -111,7 +110,7 @@ export const StatsAndSectors: React.FC<StatsAndSectorsProps> = ({
             <button
               type="button"
               onClick={() => onOpenQuote()}
-              className="shrink-0 rounded-md bg-[#f4cb63] px-6 py-3.5 text-sm font-extrabold text-[#1e2126] transition-colors hover:bg-[#e5b53c]"
+              className="shrink-0 rounded-full bg-[#f4cb63] px-7 py-3.5 text-sm font-extrabold text-[#1e2126] transition-colors hover:bg-[#e5b53c]"
             >
               Request a Quote
             </button>

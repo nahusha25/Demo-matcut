@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Wrench } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import type { PageRoute } from '../Header';
 import { SERVICES_LIST } from '../../data/services';
 
@@ -13,67 +13,68 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
   onOpenQuote,
 }) => {
   return (
-    <section className="bg-[#2a2d32] py-16 text-white">
+    <section className="border-b border-gray-200 bg-white py-16 lg:py-20">
       <div className="container-x">
-        <div className="mb-10 flex flex-col items-start justify-between gap-4 border-b border-white/10 pb-6 md:flex-row md:items-end">
+        <div className="mb-12 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#f4cb63]">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#1c4e80]">
               Tool Lifecycle &amp; Reconditioning
             </p>
-            <h2 className="mt-1 text-2xl font-extrabold sm:text-3xl">
+            <h2 className="mt-1 text-3xl font-extrabold tracking-tight text-gray-900">
               Re-Lapping, Re-Tipping &amp; Re-Grinding
             </h2>
           </div>
           <button
             type="button"
             onClick={() => onNavigate('services')}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#f4cb63] hover:underline"
+            className="inline-flex items-center gap-1.5 text-sm font-bold text-[#1c4e80] hover:underline"
           >
             View Service Workflow
             <ArrowRight className="h-4 w-4" />
           </button>
         </div>
 
-        <div className="divide-y divide-white/10">
+        {/* 3 Architectural Columns separated by 1px vertical hairline dividers */}
+        <div className="grid divide-y divide-gray-200 border-y border-gray-200 lg:grid-cols-3 lg:divide-x lg:divide-y-0">
           {SERVICES_LIST.map((srv, idx) => (
             <div
               key={srv.id}
-              className="grid items-center gap-8 py-8 first:pt-0 last:pb-0 lg:grid-cols-12"
+              className="flex flex-col justify-between py-8 lg:px-8 lg:first:pl-0 lg:last:pr-0"
             >
-              <div className="flex items-center gap-4 lg:col-span-4">
-                <span className="text-3xl font-extrabold text-white/20">
-                  0{idx + 1}
-                </span>
-                <div className="h-24 w-36 shrink-0 overflow-hidden rounded bg-white p-2">
+              <div>
+                <div className="mb-5 flex items-center justify-between">
+                  <span className="font-mono text-sm font-bold text-[#1c4e80]">
+                    0{idx + 1}
+                  </span>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-gray-500">
+                    {srv.tagline}
+                  </span>
+                </div>
+
+                <div className="mb-6 flex h-44 items-center justify-center rounded-lg bg-[#f4f5f7] p-4">
                   <img
                     src={srv.image}
                     alt={srv.name}
-                    className="h-full w-full object-contain"
+                    className="max-h-full max-w-full object-contain"
                     loading="lazy"
                   />
                 </div>
-                <div>
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#f4cb63]">
-                    {srv.tagline}
-                  </p>
-                  <h3 className="text-xl font-bold text-white">{srv.name}</h3>
-                </div>
+
+                <h3 className="text-xl font-extrabold text-gray-900">
+                  {srv.name}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-gray-600">
+                  {srv.description}
+                </p>
               </div>
 
-              <p className="text-sm leading-relaxed text-gray-300 lg:col-span-5">
-                {srv.description}
-              </p>
-
-              <div className="flex lg:col-span-3 lg:justify-end">
-                <button
-                  type="button"
-                  onClick={() => onOpenQuote(`${srv.name} Service`)}
-                  className="inline-flex items-center gap-2 rounded-md border border-[#f4cb63] px-4 py-2.5 text-xs font-bold text-[#f4cb63] transition-colors hover:bg-[#f4cb63] hover:text-[#1e2126]"
-                >
-                  <Wrench className="h-3.5 w-3.5" />
-                  Book {srv.name}
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => onOpenQuote(`${srv.name} Service`)}
+                className="mt-6 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#1c4e80] hover:underline"
+              >
+                Book {srv.name} →
+              </button>
             </div>
           ))}
         </div>
