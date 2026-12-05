@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   AlertCircle,
   CheckCircle2,
@@ -23,6 +23,7 @@ export const ContactPage: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
+  const mountedAtRef = useRef<number>(Date.now());
 
   const hasDirectContact = Boolean(
     COMPANY_INFO.phone || COMPANY_INFO.email || COMPANY_INFO.address
@@ -40,6 +41,7 @@ export const ContactPage: React.FC = () => {
       category: interest,
       message,
       honeypot,
+      formOpenedAt: mountedAtRef.current,
     };
 
     const validationError = validateInquiry(payload, true);

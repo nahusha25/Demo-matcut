@@ -1,5 +1,5 @@
 /**
- * Configure your form delivery endpoint before production launch.
+ * Configure your HTTPS form delivery endpoint before production launch.
  * Examples:
  * - Formspree:  'https://formspree.io/f/YOUR_FORM_ID'
  * - Web3Forms:  'https://api.web3forms.com/submit'
@@ -15,10 +15,21 @@ export interface InquiryPayload {
   category: string;
   message: string;
   honeypot?: string;
+  formOpenedAt?: number;
 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const INDIAN_PHONE_RE = /^(?:\+?91|0)?[6-9]\d{9}$/;
+const COOLDOWN_MS = 15_000;
+const MIN_FILL_MS = 1_500;
+const LAST_SUBMIT_KEY = 'matcut_last_inquiry_ts';
+
+export function sanitizeInput(value: string): string {
+  return value
+    .replace(/[\u0000-\u001F\u007F]/g, '')
+    .replace(/[<>]/g, '')
+    .trim();
+}
 
 export function validateInquiry(
   payload: InquiryPayload,
@@ -28,23 +39,36 @@ export function validateInquiry(
     return 'Unable to process request.';
   }
 
-  const name = payload.name.trim();
+  if (payload.formOpenedAt && Date.now() - payload.formOpenedAt < MIN_FILL_MS) {
+    return 'Please take a moment to review your details before sending.';
+  }
+
+  try {
+    const last = Number(window.sessionStorage.getItem(LAST_SUBMIT_KEY) || '0');
+    if (last && Date.now() - last < COOLDOWN_MS) {
+      return 'Please wait a few seconds before sending another inquiry.';
+    }
+  } catch {
+    // Ignore sessionStorage restrictions
+  }
+
+  const name = sanitizeInput(payload.name);
   if (name.length < 2 || name.length > 100) {
     return 'Please enter your full name (2–100 characters).';
   }
 
-  const company = payload.company.trim();
+  const company = sanitizeInput(payload.company);
   if (company.length < 2 || company.length > 120) {
     return 'Please enter your company or plant name (2–120 characters).';
   }
 
-  const contact = payload.contact.trim();
+  const contact = sanitizeInput(payload.contact);
   const normalizedPhone = contact.replace(/[\s\-()]/g, '');
   if (!EMAIL_RE.test(contact) && !INDIAN_PHONE_RE.test(normalizedPhone)) {
     return 'Enter a valid email address or 10-digit Indian mobile number.';
   }
 
-  const message = payload.message.trim();
+  const message = sanitizeInput(payload.message);
   if (requireMessage && message.length < 5) {
     return 'Please describe your tooling or service requirements (at least 5 characters).';
   }
@@ -56,33 +80,54 @@ export function validateInquiry(
 }
 
 export async function submitInquiry(payload: InquiryPayload): Promise<void> {
+  const cleanBody = {
+    source: payload.source,
+    name: sanitizeInput(payload.name),
+    company: sanitizeInput(payload.company),
+    contact: sanitizeInput(payload.contact),
+    category: sanitizeInput(payload.category),
+    message: sanitizeInput(payload.message),
+  };
+
   if (!FORM_ENDPOINT) {
-    // Fallback when client has not yet configured FORM_ENDPOINT (Formspree / Web3Forms / API URL)
-    console.info(
-      '[MATCUT Form] FORM_ENDPOINT is not configured in src/lib/formConfig.ts. Payload captured locally:',
-      payload
-    );
+    // Local fallback when FORM_ENDPOINT is not yet configured; never log PII to console
     await new Promise((resolve) => setTimeout(resolve, 450));
+    try {
+      window.sessionStorage.setItem(LAST_SUBMIT_KEY, String(Date.now()));
+    } catch {
+      // Ignore sessionStorage restrictions
+    }
     return;
   }
 
-  const response = await fetch(FORM_ENDPOINT, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Accept: 'application/json',
-    },
-    body: JSON.stringify({
-      source: payload.source,
-      name: payload.name.trim(),
-      company: payload.company.trim(),
-      contact: payload.contact.trim(),
-      category: payload.category,
-      message: payload.message.trim(),
-    }),
-  });
+  if (!FORM_ENDPOINT.startsWith('https://')) {
+    throw new Error('Insecure form endpoint configuration.');
+  }
 
-  if (!response.ok) {
-    throw new Error(`Request failed with status ${response.status}`);
+  const controller = new AbortController();
+  const timeout = window.setTimeout(() => controller.abort(), 10_000);
+
+  try {
+    const response = await fetch(FORM_ENDPOINT, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify(cleanBody),
+      signal: controller.signal,
+    });
+
+    if (!response.ok) {
+      throw new Error(`Request failed with status ${response.status}`);
+    }
+
+    try {
+      window.sessionStorage.setItem(LAST_SUBMIT_KEY, String(Date.now()));
+    } catch {
+      // Ignore sessionStorage restrictions
+    }
+  } finally {
+    window.clearTimeout(timeout);
   }
 }

@@ -45,18 +45,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               Serving <strong>~2,600 customers</strong> across <strong>23+ Indian states</strong> with ~1,000 standard and custom tools—backed by ₹20 Cr in all-new CNC machinery across a 28,500 sq.ft RCC facility.
             </p>
 
-            {/* Interactive Quick Category Jump Pills */}
-            <div>
-              <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-[#4a4e54]">
-                Quick Jump to Tooling Line:
+            {/* Tooling Line Direct Links (clean typographic grid, no pill clutter) */}
+            <div className="border-t border-[#c9ced4] pt-4">
+              <p className="mb-2.5 text-[11px] font-bold uppercase tracking-wider text-[#4a4e54]">
+                Manufacturing Divisions
               </p>
-              <div className="flex flex-wrap gap-1.5">
+              <div className="grid grid-cols-2 gap-x-6 gap-y-1.5 sm:grid-cols-4">
                 {PRODUCT_CATEGORIES.map((cat) => (
                   <button
                     key={cat.id}
                     type="button"
                     onClick={() => onNavigate('products', cat.slug)}
-                    className="rounded border border-[#b8bec5] bg-[#dfe3e8] px-2.5 py-1 text-xs font-bold text-[#1e2126] transition-colors hover:border-[#1c4e80] hover:bg-[#1c4e80] hover:text-white"
+                    className="text-left text-xs font-bold text-[#1e2126] transition-colors hover:text-[#1c4e80] hover:underline"
                   >
                     {cat.shortName}
                   </button>

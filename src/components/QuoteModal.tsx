@@ -26,6 +26,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
 
   const firstInputRef = useRef<HTMLInputElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
+  const openedAtRef = useRef<number>(Date.now());
 
   useEffect(() => {
     if (prefillItem) {
@@ -33,6 +34,9 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
     }
     setSubmitted(false);
     setErrorMsg(null);
+    if (isOpen) {
+      openedAtRef.current = Date.now();
+    }
   }, [prefillItem, isOpen]);
 
   useEffect(() => {
@@ -72,6 +76,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
       category,
       message: notes,
       honeypot,
+      formOpenedAt: openedAtRef.current,
     };
 
     const validationError = validateInquiry(payload, false);
