@@ -1,15 +1,17 @@
 import React, { useState } from 'react';
-import { CheckCircle2, Cpu, Factory, Microscope } from 'lucide-react';
+import { CheckCircle2, Cpu, Factory, Maximize2, Microscope, X } from 'lucide-react';
 import {
   DEPARTMENT_MACHINES,
   DEPARTMENT_TABS,
   MASTER_MACHINE_LIST,
+  type MachineSpec,
 } from '../data/machinery';
 
 type DeptId = (typeof DEPARTMENT_TABS)[number]['id'];
 
 export const MachineryPage: React.FC = () => {
   const [activeTab, setActiveTab] = useState<DeptId>('pcd');
+  const [lightbox, setLightbox] = useState<MachineSpec | null>(null);
 
   const machines = DEPARTMENT_MACHINES.filter((m) => m.department === activeTab);
 
@@ -39,7 +41,7 @@ export const MachineryPage: React.FC = () => {
               className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition-colors sm:text-sm ${
                 activeTab === tab.id
                   ? 'bg-[#1c4e80] text-white shadow-xs'
-                  : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
+                  : 'border border-[#b8bec5] bg-[#eceef1] text-[#1e2126] hover:border-[#1c4e80]'
               }`}
             >
               {tab.id === 'quality' ? (
@@ -48,6 +50,15 @@ export const MachineryPage: React.FC = () => {
                 <Cpu className="h-4 w-4" />
               )}
               <span>{tab.label}</span>
+              <span
+                className={`rounded px-1.5 py-0.5 text-[10px] ${
+                  activeTab === tab.id
+                    ? 'bg-white/20 text-[#f4cb63]'
+                    : 'bg-[#dfe3e8] text-[#4a4e54]'
+                }`}
+              >
+                {tab.count}
+              </span>
             </button>
           ))}
         </div>
@@ -59,14 +70,24 @@ export const MachineryPage: React.FC = () => {
               key={m.id}
               className="flex flex-col overflow-hidden rounded-2xl border border-[#b8bec5] bg-[#eceef1] shadow-xs sm:flex-row"
             >
-              <div className="flex h-56 w-full shrink-0 items-center justify-center bg-slate-100 sm:h-auto sm:w-52">
-                <img
-                  src={m.image}
-                  alt={m.name}
-                  className="h-full w-full object-cover"
-                  loading="lazy"
-                />
-              </div>
+              {m.image && (
+                <button
+                  type="button"
+                  onClick={() => setLightbox(m)}
+                  className="group relative flex h-56 w-full shrink-0 items-center justify-center bg-slate-100 sm:h-auto sm:w-52"
+                  aria-label={`Inspect ${m.name} photo`}
+                >
+                  <img
+                    src={m.image}
+                    alt={m.name}
+                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    loading="lazy"
+                  />
+                  <span className="absolute bottom-2 right-2 rounded bg-[#1e2126]/80 p-1.5 text-white opacity-0 transition-opacity group-hover:opacity-100">
+                    <Maximize2 className="h-3.5 w-3.5" />
+                  </span>
+                </button>
+              )}
               <div className="flex flex-1 flex-col justify-between p-5">
                 <div>
                   {m.make && (
@@ -111,7 +132,7 @@ export const MachineryPage: React.FC = () => {
             {MASTER_MACHINE_LIST.map((item, idx) => (
               <div
                 key={idx}
-                className="flex items-start gap-2.5 rounded-xl border border-slate-100 bg-slate-50 px-3.5 py-2.5 text-xs font-medium text-slate-800"
+                className="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs font-medium text-slate-800"
               >
                 <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-[#1c4e80] text-[10px] font-bold text-white">
                   {idx + 1}
@@ -122,6 +143,49 @@ export const MachineryPage: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {/* Machine Photo Lightbox */}
+      {lightbox && lightbox.image && (
+        <div
+          className="fixed inset-0 z-[95] flex items-center justify-center bg-slate-950/75 p-4 backdrop-blur-xs"
+          role="dialog"
+          aria-modal="true"
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) setLightbox(null);
+          }}
+        >
+          <div className="w-full max-w-2xl overflow-hidden rounded-2xl border border-white/15 bg-[#1e2126] text-white shadow-2xl">
+            <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
+              <div>
+                <h3 className="text-base font-extrabold">{lightbox.name}</h3>
+                <p className="text-xs text-[#f4cb63]">{lightbox.model}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setLightbox(null)}
+                className="rounded-lg p-1.5 text-gray-300 hover:bg-white/10 hover:text-white"
+                aria-label="Close lightbox"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+            <div className="bg-black/40 p-3">
+              <img
+                src={lightbox.image}
+                alt={lightbox.name}
+                className="mx-auto max-h-[65vh] w-auto rounded-lg object-contain"
+              />
+            </div>
+            <div className="border-t border-white/10 px-5 py-4">
+              <ul className="space-y-1 text-xs text-gray-300">
+                {lightbox.specs.map((s, i) => (
+                  <li key={i}>• {s}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

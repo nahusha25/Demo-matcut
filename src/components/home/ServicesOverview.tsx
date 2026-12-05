@@ -74,15 +74,17 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
 
         {/* Active Service Process Detail Card */}
         <div className="grid items-center gap-8 rounded-xl border border-[#b8bec5] bg-[#dfe3e8] p-6 sm:p-8 lg:grid-cols-12">
-          <div className="flex h-56 items-center justify-center rounded-lg border border-[#c9ced4] bg-white p-4 lg:col-span-5">
-            <img
-              src={current.image}
-              alt={current.name}
-              className="max-h-full max-w-full object-contain"
-            />
-          </div>
+          {current.image && (
+            <div className="flex h-56 items-center justify-center rounded-lg border border-[#c9ced4] bg-white p-4 lg:col-span-5">
+              <img
+                src={current.image}
+                alt={current.name}
+                className="max-h-full max-w-full object-contain"
+              />
+            </div>
+          )}
 
-          <div className="space-y-5 lg:col-span-7">
+          <div className={`space-y-5 ${current.image ? 'lg:col-span-7' : 'lg:col-span-12'}`}>
             <div>
               <h3 className="text-2xl font-extrabold text-[#1e2126]">
                 {current.name}

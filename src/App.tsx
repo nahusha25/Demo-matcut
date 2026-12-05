@@ -21,6 +21,26 @@ const VALID_PAGES: PageRoute[] = [
   'contact',
 ];
 
+const PAGE_TITLES: Record<PageRoute, string> = {
+  home: 'MAT-CUT SOLUTIONS | Precision Cutting Tools, Gauges & Fixtures',
+  products: 'Product Catalogue | MAT-CUT SOLUTIONS',
+  services: 'Re-Lapping, Re-Tipping & Re-Grinding | MAT-CUT SOLUTIONS',
+  machinery: 'Machinery & Quality Lab | MAT-CUT SOLUTIONS',
+  sectors: 'Industries Served | MAT-CUT SOLUTIONS',
+  about: 'About Company & Customers | MAT-CUT SOLUTIONS',
+  contact: 'Contact & Inquiry | MAT-CUT SOLUTIONS',
+};
+
+const PAGE_LABELS: Record<PageRoute, string> = {
+  home: 'Overview',
+  products: 'Catalogue',
+  services: 'Reconditioning',
+  machinery: 'Plant & QC',
+  sectors: 'Industries',
+  about: 'Company',
+  contact: 'Contact',
+};
+
 function parseLocation(): { page: PageRoute; categorySlug: string } {
   const path = window.location.pathname.replace(/\/+$/, '') || '/';
   if (path === '/') {
@@ -51,6 +71,10 @@ export function App() {
   const [selectedCategory, setSelectedCategory] = useState<string>(initial.categorySlug);
   const [quoteOpen, setQuoteOpen] = useState(false);
   const [quotePrefill, setQuotePrefill] = useState<string>('');
+
+  useEffect(() => {
+    document.title = PAGE_TITLES[currentPage];
+  }, [currentPage]);
 
   useEffect(() => {
     const onPopState = () => {
@@ -89,6 +113,31 @@ export function App() {
       />
 
       <main id="main" className="flex-1">
+        {currentPage !== 'home' && (
+          <div className="border-b border-[#c9ced4] bg-[#eceef1] py-2.5 text-xs">
+            <div className="container-x flex items-center gap-2 text-[#4a4e54]">
+              <button
+                type="button"
+                onClick={() => handleNavigate('home')}
+                className="font-semibold text-[#1c4e80] hover:underline"
+              >
+                Overview
+              </button>
+              <span>/</span>
+              <span className="font-bold text-[#1e2126]">
+                {PAGE_LABELS[currentPage]}
+              </span>
+              {currentPage === 'products' && selectedCategory !== 'all' && (
+                <>
+                  <span>/</span>
+                  <span className="uppercase text-[#1c4e80]">
+                    {selectedCategory}
+                  </span>
+                </>
+              )}
+            </div>
+          </div>
+        )}
         {currentPage === 'home' && (
           <HomePage onNavigate={handleNavigate} onOpenQuote={handleOpenQuote} />
         )}

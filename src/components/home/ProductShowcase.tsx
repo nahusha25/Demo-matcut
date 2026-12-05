@@ -116,21 +116,23 @@ export const ProductShowcase: React.FC<ProductShowcaseProps> = ({
                     key={sub.name}
                     className="flex flex-col overflow-hidden rounded-lg border border-[#b8bec5] bg-white"
                   >
-                    <div className="flex h-32 items-center justify-center border-b border-gray-100 p-3">
-                      <img
-                        src={sub.image}
-                        alt={sub.name}
-                        className="max-h-full max-w-full object-contain"
-                        loading="lazy"
-                      />
-                    </div>
-                    <div className="flex flex-1 flex-col justify-between bg-[#eceef1] p-3">
+                    {sub.image && (
+                      <div className="flex h-32 items-center justify-center border-b border-gray-100 p-3">
+                        <img
+                          src={sub.image}
+                          alt={sub.name}
+                          className="max-h-full max-w-full object-contain"
+                          loading="lazy"
+                        />
+                      </div>
+                    )}
+                    <div className="flex flex-1 flex-col justify-between bg-[#eceef1] p-3.5">
                       <div>
                         <p className="text-xs font-extrabold text-[#1e2126]">
                           {sub.name}
                         </p>
                         {sub.spec && (
-                          <p className="mt-0.5 text-[11px] text-[#4a4e54]">
+                          <p className="mt-1 text-[11px] text-[#4a4e54]">
                             {sub.spec}
                           </p>
                         )}
@@ -140,7 +142,7 @@ export const ProductShowcase: React.FC<ProductShowcaseProps> = ({
                         onClick={() =>
                           onOpenQuote(`${activeCat.shortName} — ${sub.name}`)
                         }
-                        className="mt-2.5 text-left text-[11px] font-bold text-[#1c4e80] hover:underline"
+                        className="mt-3 text-left text-[11px] font-bold text-[#1c4e80] hover:underline"
                       >
                         Inquire →
                       </button>

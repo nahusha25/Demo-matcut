@@ -75,40 +75,79 @@ export const PlantBaySwitcher: React.FC<PlantBaySwitcherProps> = ({
         {/* Interactive Machine Spec Gallery */}
         {currentMachine && (
           <div className="grid overflow-hidden rounded-xl border border-white/15 bg-[#2a2d32] lg:grid-cols-12">
-            <div className="relative flex h-72 items-center justify-center bg-[#181b1f] sm:h-96 lg:col-span-6">
-              <img
-                src={currentMachine.image}
-                alt={currentMachine.name}
-                className="h-full w-full object-cover"
-              />
-              <div className="absolute bottom-3 right-3 flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() =>
-                    setMachineIdx(
-                      (prev) => (prev - 1 + deptMachines.length) % deptMachines.length
-                    )
-                  }
-                  className="rounded-md bg-[#1e2126]/90 p-2 text-white hover:bg-[#1c4e80]"
-                  aria-label="Previous machine"
-                >
-                  <ChevronLeft className="h-4 w-4" />
-                </button>
-                <span className="rounded-md bg-[#1e2126]/90 px-2.5 py-1.5 font-['JetBrains_Mono',monospace] text-xs font-bold text-[#f4cb63]">
-                  {machineIdx + 1} / {deptMachines.length}
-                </span>
-                <button
-                  type="button"
-                  onClick={() =>
-                    setMachineIdx((prev) => (prev + 1) % deptMachines.length)
-                  }
-                  className="rounded-md bg-[#1e2126]/90 p-2 text-white hover:bg-[#1c4e80]"
-                  aria-label="Next machine"
-                >
-                  <ChevronRight className="h-4 w-4" />
-                </button>
+            {currentMachine.image ? (
+              <div className="relative flex h-72 items-center justify-center bg-[#181b1f] sm:h-96 lg:col-span-6">
+                <img
+                  src={currentMachine.image}
+                  alt={currentMachine.name}
+                  className="h-full w-full object-cover"
+                />
+                <div className="absolute bottom-3 right-3 flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setMachineIdx(
+                        (prev) => (prev - 1 + deptMachines.length) % deptMachines.length
+                      )
+                    }
+                    className="rounded-md bg-[#1e2126]/90 p-2 text-white hover:bg-[#1c4e80]"
+                    aria-label="Previous machine"
+                  >
+                    <ChevronLeft className="h-4 w-4" />
+                  </button>
+                  <span className="rounded-md bg-[#1e2126]/90 px-2.5 py-1.5 font-['JetBrains_Mono',monospace] text-xs font-bold text-[#f4cb63]">
+                    {machineIdx + 1} / {deptMachines.length}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setMachineIdx((prev) => (prev + 1) % deptMachines.length)
+                    }
+                    className="rounded-md bg-[#1e2126]/90 p-2 text-white hover:bg-[#1c4e80]"
+                    aria-label="Next machine"
+                  >
+                    <ChevronRight className="h-4 w-4" />
+                  </button>
+                </div>
               </div>
-            </div>
+            ) : (
+              <div className="flex flex-col items-center justify-between border-b border-white/10 bg-[#181b1f] p-8 text-center lg:col-span-6 lg:border-b-0 lg:border-r">
+                <div className="my-auto space-y-2">
+                  <Cpu className="mx-auto h-10 w-10 text-[#f4cb63]/60" />
+                  <p className="text-sm font-bold text-white">{currentMachine.name}</p>
+                  <p className="text-xs text-gray-400">
+                    Technical specification entry from MAT-CUT Profile
+                  </p>
+                </div>
+                <div className="flex items-center gap-1.5 self-end">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setMachineIdx(
+                        (prev) => (prev - 1 + deptMachines.length) % deptMachines.length
+                      )
+                    }
+                    className="rounded-md bg-[#2a2d32] p-2 text-white hover:bg-[#1c4e80]"
+                    aria-label="Previous machine"
+                  >
+                    <ChevronLeft className="h-4 w-4" />
+                  </button>
+                  <span className="rounded-md bg-[#2a2d32] px-2.5 py-1.5 font-['JetBrains_Mono',monospace] text-xs font-bold text-[#f4cb63]">
+                    {machineIdx + 1} / {deptMachines.length}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setMachineIdx((prev) => (prev + 1) % deptMachines.length)
+                    }
+                    className="rounded-md bg-[#2a2d32] p-2 text-white hover:bg-[#1c4e80]"
+                    aria-label="Next machine"
+                  >
+                    <ChevronRight className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
+            )}
 
             <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-6">
               <div>
