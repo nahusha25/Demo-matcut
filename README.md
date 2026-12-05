@@ -1,6 +1,6 @@
-# MAT-CUT SOLUTIONS — Corporate Website
+# MATCUT SOLUTIONS — Corporate Website
 
-Official web application for **MAT-CUT SOLUTIONS** (formerly SV Tools, est. 2006), an ISO 9001:2015 certified manufacturer of precision cutting tools, tool holders, special gauges, and jigs & fixtures.
+Official web application for **MATCUT SOLUTIONS** (formerly SV Tools, est. 2006), an ISO 9001:2015 certified manufacturer of precision cutting tools, tool holders, special gauges, and jigs & fixtures.
 
 ## Tech Stack
 

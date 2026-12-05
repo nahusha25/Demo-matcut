@@ -15,7 +15,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 }) => {
   return (
     <section className="relative overflow-hidden border-b border-[#b8bec5] bg-[#eceef1]">
-      {/* Right-side MAT-CUT Cover Architectural Accent */}
+      {/* Right-side MATCUT Cover Architectural Accent */}
       <div
         className="pointer-events-none absolute inset-y-0 right-0 hidden w-[44%] bg-[#1c4e80] lg:block"
         style={{ clipPath: 'polygon(14% 0, 100% 0, 100% 100%, 0% 100%)' }}
@@ -32,7 +32,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <div className="inline-flex items-center gap-2 border-l-4 border-[#1c4e80] pl-3 text-xs font-bold uppercase tracking-[0.16em] text-[#1c4e80]">
               <ShieldCheck className="h-4 w-4" />
               <span>
-                {COMPANY_INFO.certification} Certified · SV Tools (2006) → MAT-CUT SOLUTIONS
+                {COMPANY_INFO.certification} Certified · SV Tools (2006) → MATCUT SOLUTIONS
               </span>
             </div>
 
@@ -89,7 +89,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <div className="relative">
                 <img
                   src="/images/hero-tools.jpg"
-                  alt="MAT-CUT SOLUTIONS Precision Cutting Tools"
+                  alt="MATCUT SOLUTIONS Precision Cutting Tools"
                   className="h-64 w-full object-cover object-center sm:h-80"
                 />
                 <span className="absolute left-4 top-4 rounded bg-[#f4cb63] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#1e2126]">

@@ -22,13 +22,13 @@ const VALID_PAGES: PageRoute[] = [
 ];
 
 const PAGE_TITLES: Record<PageRoute, string> = {
-  home: 'MAT-CUT SOLUTIONS | Precision Cutting Tools, Gauges & Fixtures',
-  products: 'Product Catalogue | MAT-CUT SOLUTIONS',
-  services: 'Re-Lapping, Re-Tipping & Re-Grinding | MAT-CUT SOLUTIONS',
-  machinery: 'Machinery & Quality Lab | MAT-CUT SOLUTIONS',
-  sectors: 'Industries Served | MAT-CUT SOLUTIONS',
-  about: 'About Company & Customers | MAT-CUT SOLUTIONS',
-  contact: 'Contact & Inquiry | MAT-CUT SOLUTIONS',
+  home: 'MATCUT SOLUTIONS | Precision Cutting Tools, Gauges & Fixtures',
+  products: 'Product Catalogue | MATCUT SOLUTIONS',
+  services: 'Re-Lapping, Re-Tipping & Re-Grinding | MATCUT SOLUTIONS',
+  machinery: 'Machinery & Quality Lab | MATCUT SOLUTIONS',
+  sectors: 'Industries Served | MATCUT SOLUTIONS',
+  about: 'About Company & Customers | MATCUT SOLUTIONS',
+  contact: 'Contact & Inquiry | MATCUT SOLUTIONS',
 };
 
 const PAGE_LABELS: Record<PageRoute, string> = {

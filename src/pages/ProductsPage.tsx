@@ -30,7 +30,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
         <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="text-xs font-bold uppercase tracking-wider text-[#1c4e80]">
-              MAT-CUT SOLUTIONS Catalogue
+              MATCUT SOLUTIONS Catalogue
             </p>
             <h1 className="mt-1 text-3xl font-extrabold text-slate-900 sm:text-4xl">
               Our Products

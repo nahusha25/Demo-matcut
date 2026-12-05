@@ -30,7 +30,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenQuote }) => {
             <p className="text-base leading-relaxed text-slate-600">
               The company was founded in <strong>2006</strong> under the name of{' '}
               <strong>SV Tools</strong>. In <strong>2021</strong>, the company name was
-              changed to <strong>MAT-CUT SOLUTIONS</strong>.
+              changed to <strong>MATCUT SOLUTIONS</strong>.
             </p>
             <p className="text-sm leading-relaxed text-slate-600 sm:text-base">
               With the realization that modern production lines need more than quality tools at reasonable prices, we assure every customer of dedicated technical support and a reliable standardized management system certified to{' '}

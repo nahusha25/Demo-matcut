@@ -59,7 +59,7 @@ export async function submitInquiry(payload: InquiryPayload): Promise<void> {
   if (!FORM_ENDPOINT) {
     // Fallback when client has not yet configured FORM_ENDPOINT (Formspree / Web3Forms / API URL)
     console.info(
-      '[MAT-CUT Form] FORM_ENDPOINT is not configured in src/lib/formConfig.ts. Payload captured locally:',
+      '[MATCUT Form] FORM_ENDPOINT is not configured in src/lib/formConfig.ts. Payload captured locally:',
       payload
     );
     await new Promise((resolve) => setTimeout(resolve, 450));

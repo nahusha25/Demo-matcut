@@ -116,7 +116,7 @@ export const PlantBaySwitcher: React.FC<PlantBaySwitcherProps> = ({
                   <Cpu className="mx-auto h-10 w-10 text-[#f4cb63]/60" />
                   <p className="text-sm font-bold text-white">{currentMachine.name}</p>
                   <p className="text-xs text-gray-400">
-                    Technical specification entry from MAT-CUT Profile
+                    Technical specification entry from MATCUT Profile
                   </p>
                 </div>
                 <div className="flex items-center gap-1.5 self-end">
