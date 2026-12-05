@@ -126,9 +126,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         </div>
       </div>
 
-      {/* Full-Width Dark 6-Column Overview Bar */}
-      <div className="relative border-t border-white/10 bg-[#16191f] text-white">
-        <div className="container-x grid grid-cols-2 divide-x divide-y divide-white/10 sm:grid-cols-3 lg:grid-cols-6 lg:divide-y-0">
+      {/* Full-Width MATCUT Blue 6-Column Overview Bar */}
+      <div className="relative border-t border-[#153b61] bg-[#1c4e80] text-white">
+        <div className="container-x grid grid-cols-2 divide-x divide-y divide-white/15 sm:grid-cols-3 lg:grid-cols-6 lg:divide-y-0">
           {HERO_STATS.map((stat) => (
             <div key={stat.label} className="px-4 py-4 sm:px-5">
               <p
@@ -138,10 +138,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               >
                 {stat.value}
               </p>
-              <p className="mt-1 text-[11px] font-bold uppercase tracking-wider text-gray-300">
+              <p className="mt-1 text-[11px] font-bold uppercase tracking-wider text-blue-100">
                 {stat.label}
               </p>
-              <p className="mt-0.5 text-[11px] text-gray-400">{stat.sublabel}</p>
+              <p className="mt-0.5 text-[11px] text-blue-200/85">{stat.sublabel}</p>
             </div>
           ))}
         </div>
