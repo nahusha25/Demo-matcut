@@ -141,10 +141,10 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
       'Custom-engineered plug, ring, snap, taper, and multi-parameter inspection gauges verified with Nikon & Zoller metrology.',
     description:
       'Designed and ground to micron-level tolerances in our dedicated Gauges Section to guarantee zero-defect part inspection on your shop floor.',
-    heroImage: '',
+    heroImage: '/images/pdf/img_61_585x469.jpg',
     applications: ['In-Process Shop Inspection', 'Final QC Validation', 'Aerospace & Defence', 'Automotive Powertrain'],
     subProducts: [
-      { name: 'Custom Precision Gauges', spec: 'Plug, ring, relation & receiver gauges', image: '' },
+      { name: 'Custom Precision Gauges', spec: 'Plug, ring, relation & receiver gauges', image: '/images/pdf/img_61_585x469.jpg' },
     ],
   },
   {
@@ -157,10 +157,10 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
       'Custom hydraulic, pneumatic, and mechanical machining & inspection fixtures built on 5-axis CNC machining centers.',
     description:
       'Engineered for rapid clamping, repeatable datum accuracy, and seamless integration into automated CNC production lines.',
-    heroImage: '',
+    heroImage: '/images/pdf/img_55_697x709.jpg',
     applications: ['VMC / HMC Workholding', 'Automated Production Lines', 'Inspection Fixtures', 'Welding & Assembly'],
     subProducts: [
-      { name: 'Machining & Automation Fixtures', spec: '5-axis machined custom workholding', image: '' },
+      { name: 'Machining & Automation Fixtures', spec: '5-axis machined custom workholding', image: '/images/pdf/img_55_697x709.jpg' },
     ],
   },
 ];

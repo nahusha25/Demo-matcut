@@ -26,7 +26,6 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
 
   const firstInputRef = useRef<HTMLInputElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
-  const openedAtRef = useRef<number>(Date.now());
 
   useEffect(() => {
     if (prefillItem) {
@@ -34,9 +33,6 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
     }
     setSubmitted(false);
     setErrorMsg(null);
-    if (isOpen) {
-      openedAtRef.current = Date.now();
-    }
   }, [prefillItem, isOpen]);
 
   useEffect(() => {
@@ -76,7 +72,6 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
       category,
       message: notes,
       honeypot,
-      formOpenedAt: openedAtRef.current,
     };
 
     const validationError = validateInquiry(payload, false);
@@ -115,7 +110,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
               Request a Technical Quote
             </h2>
             <p className="text-xs text-slate-300">
-              MATCUT SOLUTIONS · ISO 9001:2015 Certified Engineering
+              MAT-CUT SOLUTIONS · ISO 9001:2015 Certified Engineering
             </p>
           </div>
           <button

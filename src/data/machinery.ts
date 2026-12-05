@@ -29,10 +29,10 @@ export const MASTER_MACHINE_LIST: string[] = [
 ];
 
 export const DEPARTMENT_TABS = [
-  { id: 'pcd', label: 'PCD Department', count: 5 },
+  { id: 'pcd', label: 'PCD Department', count: 4 },
   { id: 'carbide', label: 'Carbide Section', count: 6 },
   { id: 'tool-holder', label: 'Tool Holder Section', count: 1 },
-  { id: 'quality', label: 'Quality Check Lab', count: 9 },
+  { id: 'quality', label: 'Quality Check Lab', count: 6 },
 ] as const;
 
 export const DEPARTMENT_MACHINES: MachineSpec[] = [
@@ -92,18 +92,6 @@ export const DEPARTMENT_MACHINES: MachineSpec[] = [
       'Max Grinding Wheel Φ × Width: 400(500) × 50(80) mm',
       'Wheel Surface Speed: 33 (45) m/sec',
       'Grinding OD: Min 6 mm – Max 160 mm | ID: Min 6 mm – Max 140 mm',
-    ],
-  },
-  {
-    id: 'pcd-od-grinder',
-    department: 'pcd',
-    name: 'OD Grinding M/C',
-    model: 'PCD Department OD Grinding Machine',
-    make: 'PCD Section',
-    image: '',
-    specs: [
-      'Dedicated outer-diameter precision grinding for PCD & CBN tool shanks',
-      'Installed in the PCD Department alongside Wire EDM & Surface Grinding',
     ],
   },
 
@@ -178,7 +166,7 @@ export const DEPARTMENT_MACHINES: MachineSpec[] = [
     name: 'Rollomatic & Widma Fleet',
     model: '4× Rollomatic + 1× Widma',
     make: 'Rollomatic / Widma',
-    image: '',
+    image: '/images/pdf/img_52_640x377.jpg',
     specs: [
       '4 Rollomatic CNC grinding machines for micro & precision carbide tools',
       '1 Widma CNC tool & cutter grinder',
@@ -270,43 +258,10 @@ export const DEPARTMENT_MACHINES: MachineSpec[] = [
     name: 'Keyence CCD & Laser Micrometers',
     model: 'LS-7601, LS-7070M, LS-C3A, LS-C3AM, LS-H1W CCD',
     make: 'KEYENCE (Japan)',
-    image: '',
+    image: '/images/pdf/img_60_248x172.jpg',
     specs: [
       'Ultra-high-speed non-contact outer diameter measurement',
       'Sub-micron repeatability for micro drills & carbide blanks',
-    ],
-  },
-  {
-    id: 'qc-dynascan',
-    department: 'quality',
-    name: 'DynaScan Horizontal Profile Projector',
-    model: 'DYNASCAN (India)',
-    make: 'DYNASCAN',
-    image: '',
-    specs: [
-      'Horizontal optical profile projection for cutting tool geometry',
-    ],
-  },
-  {
-    id: 'qc-nikon-emax',
-    department: 'quality',
-    name: 'Nikon E-Max',
-    model: 'NIKON E-MAX',
-    make: 'NIKON (Japan)',
-    image: '',
-    specs: [
-      'Precision optical measuring & edge-profile inspection',
-    ],
-  },
-  {
-    id: 'qc-slip-gauge',
-    department: 'quality',
-    name: 'Dial & Carbide Slip Gauge',
-    model: 'Dial & Carbide Slip Gauge Set',
-    make: 'QC Metrology',
-    image: '',
-    specs: [
-      'Reference calibration & dimensional verification for gauges and fixtures',
     ],
   },
 ];

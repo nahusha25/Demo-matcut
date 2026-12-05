@@ -92,35 +92,14 @@ async function buildAll() {
 }
 
 function startServer(port = 4173) {
-  const indexHtml = path.join(distDir, 'index.html');
   const server = http.createServer((req, res) => {
-    let rawPath = '/';
-    try {
-      rawPath = decodeURIComponent((req.url || '/').split('?')[0]);
-    } catch {
-      res.writeHead(400);
-      res.end('Bad Request');
-      return;
-    }
-
-    const relPath = rawPath === '/' ? 'index.html' : rawPath.replace(/^\/+/, '');
-    let filePath = path.resolve(distDir, relPath);
-
-    // Prevent path traversal outside distDir
-    if (filePath !== distDir && !filePath.startsWith(distDir + path.sep)) {
-      filePath = indexHtml;
-    }
+    const urlPath = (req.url || '/').split('?')[0];
+    let filePath = path.join(distDir, urlPath === '/' ? 'index.html' : urlPath);
     if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
-      filePath = indexHtml;
+      filePath = path.join(distDir, 'index.html');
     }
-
     const ext = path.extname(filePath).toLowerCase();
-    res.writeHead(200, {
-      'Content-Type': MIME[ext] || 'application/octet-stream',
-      'X-Content-Type-Options': 'nosniff',
-      'X-Frame-Options': 'DENY',
-      'Referrer-Policy': 'strict-origin-when-cross-origin',
-    });
+    res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream' });
     fs.createReadStream(filePath).pipe(res);
   });
   server.listen(port, '127.0.0.1', () => {

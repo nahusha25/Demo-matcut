@@ -61,6 +61,6 @@ export const SERVICES_LIST: ServiceItem[] = [
       'Predictable tool life comparable to brand-new tooling',
       'Fast turnaround to keep production lines running',
     ],
-    image: '',
+    image: '/images/pdf/img_48_598x724.jpg',
   },
 ];

@@ -28,21 +28,19 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenQuote }) => {
               key={srv.id}
               className="grid items-center gap-8 overflow-hidden rounded-2xl border border-[#b8bec5] bg-[#eceef1] p-6 shadow-xs lg:grid-cols-12 lg:p-8"
             >
-              {srv.image && (
-                <div
-                  className={`flex h-64 items-center justify-center rounded-xl border border-slate-100 bg-slate-50 p-4 lg:col-span-5 ${
-                    idx % 2 === 1 ? 'lg:order-2' : ''
-                  }`}
-                >
-                  <img
-                    src={srv.image}
-                    alt={srv.name}
-                    className="max-h-full max-w-full object-contain"
-                  />
-                </div>
-              )}
+              <div
+                className={`flex h-64 items-center justify-center rounded-xl border border-slate-100 bg-slate-50 p-4 lg:col-span-5 ${
+                  idx % 2 === 1 ? 'lg:order-2' : ''
+                }`}
+              >
+                <img
+                  src={srv.image}
+                  alt={srv.name}
+                  className="max-h-full max-w-full object-contain"
+                />
+              </div>
 
-              <div className={`space-y-4 ${srv.image ? 'lg:col-span-7' : 'lg:col-span-12'}`}>
+              <div className="space-y-4 lg:col-span-7">
                 <div className="inline-flex items-center gap-2 rounded-md bg-[#eef4fa] px-2.5 py-1 text-xs font-bold text-[#1c4e80]">
                   <Wrench className="h-3.5 w-3.5" />
                   {srv.tagline}
