@@ -1,286 +1,136 @@
-import { useCallback, useEffect, useState } from "react";
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
-import { AlertCircle, MessageSquarePlus, RefreshCw } from "lucide-react";
-import { fetchBootstrap, fetchCatalog } from "./api/client";
-import { getShortlistItemKey, type CatalogProduct, type ShortlistItem, type SiteBootstrap } from "./types";
-import { Header } from "./components/Header";
-import { HomePage } from "./components/HomePage";
-import { Footer } from "./components/Footer";
-import { RfqDrawer } from "./components/RfqDrawer";
-import { QuickRfqModal } from "./components/QuickRfqModal";
-import { ProductsPage } from "./pages/ProductsPage";
-import { ProductDetailPage } from "./pages/ProductDetailPage";
-import { InfrastructurePage } from "./pages/InfrastructurePage";
-import { ServicesPage } from "./pages/ServicesPage";
-import { IndustriesPage } from "./pages/IndustriesPage";
-import { AboutContactPage } from "./pages/AboutContactPage";
-import { NotFoundPage } from "./pages/NotFoundPage";
+import { useCallback, useEffect, useState } from 'react';
+import { Header, type PageRoute } from './components/Header';
+import { Footer } from './components/Footer';
+import { QuoteModal } from './components/QuoteModal';
+import { FloatingContact } from './components/FloatingContact';
+import { HomePage } from './pages/HomePage';
+import { ProductsPage } from './pages/ProductsPage';
+import { ServicesPage } from './pages/ServicesPage';
+import { MachineryPage } from './pages/MachineryPage';
+import { SectorsPage } from './pages/SectorsPage';
+import { AboutPage } from './pages/AboutPage';
+import { ContactPage } from './pages/ContactPage';
 
-const SHORTLIST_KEY = "matcut_rfq_shortlist_v1";
+const VALID_PAGES: PageRoute[] = [
+  'home',
+  'products',
+  'services',
+  'machinery',
+  'sectors',
+  'about',
+  'contact',
+];
 
-function ScrollToTop() {
-  const { pathname } = useLocation();
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
-  return null;
+const PAGE_TITLES: Record<PageRoute, string> = {
+  home: 'MATCUT SOLUTIONS | Precision Cutting Tools, Gauges & Fixtures',
+  products: 'Products | MATCUT SOLUTIONS',
+  services: 'Services | MATCUT SOLUTIONS',
+  machinery: 'Machinery & QC | MATCUT SOLUTIONS',
+  sectors: 'Sectors | MATCUT SOLUTIONS',
+  about: 'About Us | MATCUT SOLUTIONS',
+  contact: 'Contact | MATCUT SOLUTIONS',
+};
+
+function parseLocation(): { page: PageRoute; categorySlug: string } {
+  const path = window.location.pathname.replace(/\/+$/, '') || '/';
+  if (path === '/') return { page: 'home', categorySlug: 'all' };
+  const parts = path.slice(1).split('/');
+  const first = parts[0] as PageRoute;
+  if (VALID_PAGES.includes(first)) {
+    if (first === 'products' && parts[1]) {
+      return { page: 'products', categorySlug: parts[1] };
+    }
+    return { page: first, categorySlug: 'all' };
+  }
+  return { page: 'home', categorySlug: 'all' };
 }
 
-function AppShell() {
-  const [bootstrap, setBootstrap] = useState<SiteBootstrap | null>(null);
-  const [products, setProducts] = useState<CatalogProduct[]>([]);
-  const [loadError, setLoadError] = useState("");
-  const [shortlist, setShortlist] = useState<ShortlistItem[]>(() => {
-    try {
-      const saved = localStorage.getItem(SHORTLIST_KEY);
-      if (!saved) return [];
-      const parsed = JSON.parse(saved);
-      if (!Array.isArray(parsed)) return [];
-      return parsed.map((item: ShortlistItem) => ({
-        ...item,
-        source_doctype: item.source_doctype || "Matcut Product",
-        source_name: item.source_name || item.product,
-      }));
-    } catch {
-      return [];
-    }
-  });
-  const [drawerOpen, setDrawerOpen] = useState(false);
-  const [quickModal, setQuickModal] = useState<{
-    open: boolean;
-    type: string;
-    product?: CatalogProduct | null;
-  }>({ open: false, type: "Product RFQ", product: null });
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(SHORTLIST_KEY, JSON.stringify(shortlist));
-    } catch {
-      // ignore storage errors
-    }
-  }, [shortlist]);
-
-  const loadPortalData = useCallback(() => {
-    setLoadError("");
-    Promise.all([fetchBootstrap(), fetchCatalog()])
-      .then(([boot, cat]) => {
-        setBootstrap(boot);
-        setProducts(cat.products);
-        // Silently drop deleted/unpublished items from saved shortlist
-        const validKeys = new Set(cat.products.map((p) => getShortlistItemKey(p)));
-        setShortlist((prev) => {
-          const next = prev.filter((item) => validKeys.has(getShortlistItemKey(item)));
-          return next.length === prev.length ? prev : next;
-        });
-      })
-      .catch((err) => {
-        console.error("Failed to initialize MATCUT portal:", err);
-        setLoadError(
-          err instanceof Error
-            ? err.message
-            : "Unable to load MATCUT SOLUTIONS catalogue. Please try again."
-        );
-      });
-  }, []);
-
-  useEffect(() => {
-    loadPortalData();
-  }, [loadPortalData]);
-
-  const handleAddToShortlist = (product: CatalogProduct) => {
-    const targetKey = getShortlistItemKey(product);
-    setShortlist((prev) => {
-      if (prev.some((i) => getShortlistItemKey(i) === targetKey)) {
-        return prev;
-      }
-      return [
-        ...prev,
-        {
-          product: product.name,
-          source_doctype: product.source_doctype || "Matcut Product",
-          source_name: product.name,
-          item_code: product.item_code,
-          product_title: product.product_name,
-          category_name: product.category_name,
-          primary_image: product.primary_image,
-          quantity: 1,
-        },
-      ];
-    });
-  };
-
-  const handleUpdateQty = (itemKey: string, qty: number) => {
-    setShortlist((prev) =>
-      prev.map((i) => (getShortlistItemKey(i) === itemKey ? { ...i, quantity: qty } : i))
-    );
-  };
-
-  const handleRemoveItem = (itemKey: string) => {
-    setShortlist((prev) => prev.filter((i) => getShortlistItemKey(i) !== itemKey));
-  };
-
-  if (loadError && !bootstrap) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F5F1E8] px-4">
-        <div className="max-w-md w-full bg-[#FAF8F2] border border-[#E2DDD2] rounded-xl p-6 text-center space-y-4 shadow-sm">
-          <div className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-red-50 text-red-600 border border-red-200">
-            <AlertCircle className="w-5 h-5" />
-          </div>
-          <div className="space-y-1">
-            <h1 className="text-base font-bold text-[#1F2933]">Catalogue Unavailable</h1>
-            <p className="text-xs text-[#475569]">{loadError}</p>
-          </div>
-          <button
-            type="button"
-            onClick={loadPortalData}
-            className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#1D3557] hover:bg-[#2B4C7E] text-white text-xs font-semibold uppercase tracking-wider rounded-lg"
-          >
-            <RefreshCw className="w-3.5 h-3.5" />
-            <span>Retry</span>
-          </button>
-        </div>
-      </div>
-    );
+function buildPath(page: PageRoute, categorySlug?: string): string {
+  if (page === 'home') return '/';
+  if (page === 'products' && categorySlug && categorySlug !== 'all') {
+    return `/products/${encodeURIComponent(categorySlug)}`;
   }
-
-  if (!bootstrap) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F5F1E8] text-[#1D3557] text-sm font-semibold">
-        Loading MATCUT SOLUTIONS Catalogue...
-      </div>
-    );
-  }
-
-  const openQuickRfq = (type = "Product RFQ", product?: CatalogProduct) =>
-    setQuickModal({ open: true, type, product: product || null });
-
-  return (
-    <div className="min-h-screen flex flex-col bg-[#F5F1E8] text-[#1F2933]">
-      <ScrollToTop />
-      <Header
-        settings={bootstrap.settings}
-        categories={bootstrap.categories}
-        shortlistCount={shortlist.length}
-        onOpenShortlist={() => setDrawerOpen(true)}
-        onOpenQuickRfq={openQuickRfq}
-      />
-
-      <div className="flex-1">
-        <Routes>
-          <Route
-            path="/"
-            element={
-              <HomePage
-                bootstrap={bootstrap}
-                products={products}
-                shortlist={shortlist}
-                onAddToShortlist={handleAddToShortlist}
-                onOpenQuickRfq={openQuickRfq}
-              />
-            }
-          />
-          <Route path="/matcut" element={<Navigate to="/" replace />} />
-          <Route
-            path="/products"
-            element={
-              <ProductsPage
-                bootstrap={bootstrap}
-                products={products}
-                shortlist={shortlist}
-                onAddToShortlist={handleAddToShortlist}
-                onOpenQuickRfq={openQuickRfq}
-              />
-            }
-          />
-          <Route
-            path="/products/:slug"
-            element={
-              <ProductDetailPage
-                shortlist={shortlist}
-                onAddToShortlist={handleAddToShortlist}
-                onOpenQuickRfq={openQuickRfq}
-              />
-            }
-          />
-          <Route path="/infrastructure" element={<InfrastructurePage />} />
-          <Route
-            path="/services"
-            element={<ServicesPage bootstrap={bootstrap} onOpenQuickRfq={openQuickRfq} />}
-          />
-          <Route
-            path="/industries"
-            element={
-              <IndustriesPage
-                bootstrap={bootstrap}
-                products={products}
-                onOpenQuickRfq={openQuickRfq}
-              />
-            }
-          />
-          <Route
-            path="/about"
-            element={<AboutContactPage bootstrap={bootstrap} mode="about" />}
-          />
-          <Route
-            path="/contact"
-            element={<AboutContactPage bootstrap={bootstrap} mode="contact" />}
-          />
-          <Route
-            path="/matcut/*"
-            element={
-              <HomePage
-                bootstrap={bootstrap}
-                products={products}
-                shortlist={shortlist}
-                onAddToShortlist={handleAddToShortlist}
-                onOpenQuickRfq={openQuickRfq}
-              />
-            }
-          />
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
-      </div>
-
-      <Footer
-        settings={bootstrap.settings}
-        categories={bootstrap.categories}
-        onOpenQuickRfq={openQuickRfq}
-      />
-
-      <RfqDrawer
-        open={drawerOpen}
-        items={shortlist}
-        onClose={() => setDrawerOpen(false)}
-        onUpdateQty={handleUpdateQty}
-        onRemoveItem={handleRemoveItem}
-        onClearAll={() => setShortlist([])}
-      />
-
-      <QuickRfqModal
-        open={quickModal.open}
-        requestType={quickModal.type}
-        product={quickModal.product}
-        onClose={() => setQuickModal({ open: false, type: "Product RFQ", product: null })}
-      />
-
-      {/* Persistent Floating Quick Quote Button */}
-      <button
-        type="button"
-        onClick={() => openQuickRfq("Product RFQ")}
-        className="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2 px-4 py-2.5 bg-[#D4A64A] hover:bg-[#BE9036] text-[#1F2933] text-xs font-bold uppercase tracking-wider rounded-xl shadow-lg border border-[#BE9036] transition-colors"
-      >
-        <MessageSquarePlus className="w-4 h-4" />
-        <span>Quick Quote</span>
-      </button>
-    </div>
-  );
+  return `/${page}`;
 }
 
 export function App() {
+  const initial = parseLocation();
+  const [currentPage, setCurrentPage] = useState<PageRoute>(initial.page);
+  const [selectedCategory, setSelectedCategory] = useState<string>(initial.categorySlug);
+  const [quoteOpen, setQuoteOpen] = useState(false);
+  const [quotePrefill, setQuotePrefill] = useState<string>('');
+
+  useEffect(() => {
+    document.title = PAGE_TITLES[currentPage];
+  }, [currentPage]);
+
+  useEffect(() => {
+    const onPopState = () => {
+      const next = parseLocation();
+      setCurrentPage(next.page);
+      setSelectedCategory(next.categorySlug);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const handleNavigate = useCallback((page: PageRoute, categorySlug?: string) => {
+    const nextCategory = page === 'products' ? categorySlug || 'all' : 'all';
+    const nextPath = buildPath(page, nextCategory);
+    if (window.location.pathname !== nextPath) {
+      window.history.pushState({ page, categorySlug: nextCategory }, '', nextPath);
+    }
+    setCurrentPage(page);
+    setSelectedCategory(nextCategory);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const handleOpenQuote = useCallback((prefillItem?: string) => {
+    setQuotePrefill(prefillItem || '');
+    setQuoteOpen(true);
+  }, []);
+
   return (
-    <BrowserRouter>
-      <AppShell />
-    </BrowserRouter>
+    <div className="flex min-h-screen flex-col bg-[#f5f1e8] text-[#1f2933]">
+      <Header
+        currentPage={currentPage}
+        onNavigate={handleNavigate}
+        onOpenQuote={handleOpenQuote}
+      />
+
+      <main id="main" className="flex-1">
+        {currentPage === 'home' && (
+          <HomePage onNavigate={handleNavigate} onOpenQuote={handleOpenQuote} />
+        )}
+        {currentPage === 'products' && (
+          <ProductsPage
+            key={selectedCategory}
+            initialCategorySlug={selectedCategory}
+            onOpenQuote={handleOpenQuote}
+          />
+        )}
+        {currentPage === 'services' && (
+          <ServicesPage onOpenQuote={handleOpenQuote} />
+        )}
+        {currentPage === 'machinery' && <MachineryPage />}
+        {currentPage === 'sectors' && (
+          <SectorsPage onOpenQuote={handleOpenQuote} />
+        )}
+        {currentPage === 'about' && (
+          <AboutPage onOpenQuote={handleOpenQuote} />
+        )}
+        {currentPage === 'contact' && <ContactPage />}
+      </main>
+
+      <Footer onNavigate={handleNavigate} onOpenQuote={handleOpenQuote} />
+      <FloatingContact onOpenQuote={() => handleOpenQuote()} />
+
+      <QuoteModal
+        isOpen={quoteOpen}
+        prefillItem={quotePrefill}
+        onClose={() => setQuoteOpen(false)}
+      />
+    </div>
   );
 }
 
