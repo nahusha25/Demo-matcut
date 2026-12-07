@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { PageRoute } from '../Header';
 import { COMPANY_INFO } from '../../data/company';
 
@@ -7,36 +8,60 @@ interface HeroSectionProps {
   onOpenQuote: (prefillItem?: string) => void;
 }
 
-const HERO_IMAGES = [
+const HERO_SLIDES = [
   {
     src: '/images/pdf/img_54_656x437.jpg',
-    alt: 'BFW 5-Axis VMC Manufacturing Floor',
-    caption: 'BFW 5-Axis VMC',
+    alt: 'BFW Agni+Bmv 45 TC 24 5-Axis VMC',
+    eyebrow: 'TOOL HOLDER SECTION · BFW 5-AXIS VMC',
+    headline: 'Quality Cutting Tools, Gauges, Fixtures & Automation',
+    description:
+      'Equipped with a BFW Agni+Bmv 45 TC 24 5-Axis VMC (U Cam, 800×500 mm table, A 360°, B -90+15°) for precision tool holders, boring bars, and custom fixtures.',
+    caption: 'BFW Agni+Bmv 45 TC 24 (5-Axis VMC) · MATCUT Shop Floor',
   },
   {
     src: '/images/pdf/img_48_598x724.jpg',
     alt: 'ANCA MX5 Linear 6-Axis CNC Grinder',
-    caption: 'ANCA MX5 Linear',
+    eyebrow: 'CARBIDE SECTION · ANCA MX5 LINEAR',
+    headline: 'Solid Carbide Drills, Endmills & Cutters (Φ0.1–25 mm)',
+    description:
+      'Precision 6-axis CNC grinding on ANCA MX5 Linear, 4 Rollomatic, and Widma machines—handling facet, multi-facet, radial relief drill points, and multiple flutes.',
+    caption: 'ANCA MX5 Linear · 6-Axis CNC Tool & Cutter Grinder',
   },
   {
     src: '/images/pdf/img_44_640x731.jpg',
     alt: 'FANUC Robocut Alpha-C400iB Wire EDM',
-    caption: 'FANUC Robocut Wire EDM',
+    eyebrow: 'PCD DEPARTMENT · FANUC ROBOCUT ALPHA-C400iB',
+    headline: 'Poly-Crystalline Diamond (PCD) & CBN Tooling',
+    description:
+      'Submerged 5-axis Wire EDM with 0.2 mm wire and AWF2 auto wire feeding for precision profiling of PCD & CBN blanks, reamers, inserts, drills, and endmills.',
+    caption: 'FANUC ROBOCUT Alpha-C400iB · Series 31i-WB Wire EDM',
   },
   {
     src: '/images/pdf/img_59_850x960.jpg',
     alt: 'Zoller Smart Check 450 Metrology Lab',
-    caption: 'Zoller Smart Check 450',
+    eyebrow: 'QUALITY CHECK LAB · ZOLLER SMART CHECK 450',
+    headline: 'ISO 9001:2015 Certified Tool Inspection & Metrology',
+    description:
+      'Every new and reconditioned tool is verified on our German Zoller smartCheck 450 pre-setter & measuring machine to guarantee micron-level accuracy.',
+    caption: 'Zoller smartCheck 450 (Germany) · Automated Tool Inspection',
   },
   {
     src: '/images/pdf/img_46_640x720.jpg',
     alt: 'Okamoto ACC-450DXA Surface Grinder',
-    caption: 'Okamoto Surface Grinder',
+    eyebrow: 'PCD DEPARTMENT · OKAMOTO ACC-450DXA',
+    headline: 'Tight-Tolerance 3-Axis Surface Grinding',
+    description:
+      'Full automatic 3-axis Okamoto ACC-450DXA (450×150 mm) surface grinder delivering flat, tight-tolerance finishes for PCD blanks, gauges, and special tooling.',
+    caption: 'Okamoto ACC-450DXA · Full Automatic 3-Axis Surface Grinder',
   },
   {
     src: '/images/pdf/img_55_697x709.jpg',
     alt: 'Nikon Optical Quality Lab',
-    caption: 'Nikon Optical QC Lab',
+    eyebrow: 'QUALITY CHECK LAB · NIKON & KEYENCE METROLOGY',
+    headline: 'Optical Edge & Profile Quality Assurance',
+    description:
+      'Backed by Nikon measuring microscopes, Nikon/Mitutoyo profile projectors, Keyence laser micrometers, and Angel fibre laser marking for full traceability.',
+    caption: 'Nikon Optical Inspection & Quality Control Lab',
   },
 ];
 
@@ -44,20 +69,32 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   onNavigate,
   onOpenQuote,
 }) => {
+  const [activeIdx, setActiveIdx] = useState(0);
+  const current = HERO_SLIDES[activeIdx];
+
+  const prevSlide = () => {
+    setActiveIdx((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
+  };
+
+  const nextSlide = () => {
+    setActiveIdx((prev) => (prev + 1) % HERO_SLIDES.length);
+  };
+
   return (
     <section className="border-b border-[#d6cfc2] bg-[#f5f1e8] py-8">
       <div className="container-x grid items-center gap-8 lg:grid-cols-12">
+        {/* Left: Text dynamically updates with the active image */}
         <div className="space-y-4 lg:col-span-6">
           <p className="text-xs font-bold uppercase tracking-wider text-[#1d3557]">
-            {COMPANY_INFO.name} · {COMPANY_INFO.certification}
+            {COMPANY_INFO.name} · {current.eyebrow}
           </p>
           <h1 className="text-3xl font-bold text-[#1f2933] sm:text-4xl">
-            Quality Cutting Tools, Gauges, Fixtures &amp; Automation
+            {current.headline}
           </h1>
-          <p className="text-sm leading-relaxed text-[#4a5568] sm:text-base">
-            {COMPANY_INFO.description}
+          <p className="min-h-[68px] text-sm leading-relaxed text-[#4a5568] sm:text-base">
+            {current.description}
           </p>
-          <div className="flex flex-wrap gap-3 pt-2">
+          <div className="flex flex-wrap gap-3 pt-1">
             <button
               type="button"
               onClick={() => onNavigate('products')}
@@ -78,30 +115,60 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </p>
         </div>
 
+        {/* Right: Manual Click Image Carousel */}
         <div className="lg:col-span-6">
-          <div className="overflow-hidden border border-[#d6cfc2] bg-white p-2">
-            <div className="relative overflow-hidden">
-              <div className="animate-marquee gap-3">
-                {[...HERO_IMAGES, ...HERO_IMAGES].map((img, idx) => (
-                  <div
-                    key={`${img.caption}-${idx}`}
-                    className="w-64 shrink-0 overflow-hidden border border-[#e2ddd2] bg-[#faf8f2]"
-                  >
-                    <img
-                      src={img.src}
-                      alt={img.alt}
-                      className="h-56 w-full object-cover object-center"
-                    />
-                    <p className="px-2.5 py-1.5 text-center text-[11px] font-semibold text-[#1f2933]">
-                      {img.caption}
-                    </p>
-                  </div>
+          <div className="border border-[#d6cfc2] bg-white p-2">
+            <div className="relative overflow-hidden bg-[#1f2933]">
+              <img
+                src={current.src}
+                alt={current.alt}
+                className="h-[290px] w-full object-cover object-center"
+              />
+
+              {/* Prev / Next Click Controls */}
+              <button
+                type="button"
+                onClick={prevSlide}
+                className="absolute left-2.5 top-1/2 -translate-y-1/2 rounded-full border border-white/30 bg-[#1d3557]/85 p-2 text-white shadow-md transition-colors hover:bg-[#142640]"
+                aria-label="Previous plant image"
+              >
+                <ChevronLeft className="h-5 w-5" />
+              </button>
+              <button
+                type="button"
+                onClick={nextSlide}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full border border-white/30 bg-[#1d3557]/85 p-2 text-white shadow-md transition-colors hover:bg-[#142640]"
+                aria-label="Next plant image"
+              >
+                <ChevronRight className="h-5 w-5" />
+              </button>
+
+              <span className="absolute right-3 top-3 rounded bg-[#1d3557]/90 px-2.5 py-1 text-[11px] font-bold text-white">
+                {activeIdx + 1} / {HERO_SLIDES.length}
+              </span>
+            </div>
+
+            {/* Caption + Clickable Dots */}
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-2.5 px-1">
+              <p className="text-xs font-semibold text-[#1f2933]">
+                {current.caption}
+              </p>
+              <div className="flex items-center gap-1.5">
+                {HERO_SLIDES.map((s, idx) => (
+                  <button
+                    key={s.caption}
+                    type="button"
+                    onClick={() => setActiveIdx(idx)}
+                    aria-label={`Show ${s.caption}`}
+                    className={`h-2.5 rounded-full transition-all ${
+                      idx === activeIdx
+                        ? 'w-6 bg-[#1d3557]'
+                        : 'w-2.5 bg-[#d6cfc2] hover:bg-[#1d3557]/60'
+                    }`}
+                  />
                 ))}
               </div>
             </div>
-            <p className="pt-2 text-center text-xs font-medium text-[#4a5568]">
-              MATCUT CNC Manufacturing Floor · 5-Axis VMC, ANCA, FANUC Robocut &amp; Zoller QC
-            </p>
           </div>
         </div>
       </div>
