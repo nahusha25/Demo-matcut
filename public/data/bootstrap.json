@@ -1,0 +1,506 @@
+{
+  "settings": {
+    "company_name": "MATCUT SOLUTIONS",
+    "former_name": "SV Tools",
+    "founded_year": 2006,
+    "rebranded_year": 2021,
+    "tagline": "Precision Cutting Tools, Special Gauges, Jigs & Fixtures \u2014 ISO 9001:2015 Certified",
+    "about_intro": "<p>Founded in 2006 under the name <strong>SV Tools</strong> and rebranded as <strong>MATCUT SOLUTIONS</strong> in 2021, we are an ISO 9001:2015 certified precision cutting tool, special gauge, and fixture manufacturer serving over 2,600 industrial customers across 23+ Indian states.</p><p>With approximately 20 Cr INR invested in plant installation, building infrastructure, and all-new CNC machinery across our 1,750 sq.mtr (28,500 sq.ft RCC) facility, we deliver high-accuracy PCD, Solid Carbide, HSS, CBN, and brazed tooling backed by a full quality-check metrology lab.</p>",
+    "quality_guarantee_text": "All services and products provided are always sold as advertised, backed by technical support.",
+    "iso_certification_label": "ISO 9001:2015 Certified Standardized Management System",
+    "iso_certificate_pdf": null,
+    "brand_logo": "/files/matcut_media/matcut_logo.png",
+    "plant_investment_text": "Approx. 20 Cr INR",
+    "construction_area_sqmtr": "1,750 sq.mtr",
+    "rcc_area_sqft": "28,500 sq.ft",
+    "footer_tagline": "Precision Cutting Tooling & Engineering Solutions Since 2006",
+    "seo_title": "MATCUT SOLUTIONS | Precision PCD, Solid Carbide, HSS, CBN Cutting Tools & Gauges",
+    "seo_description": "ISO 9001:2015 certified manufacturer of PCD, Solid Carbide, HSS, CBN cutting tools, tool holders, special gauges, jigs & fixtures."
+  },
+  "banners": [
+    {
+      "name": "MHB-00002",
+      "slide_title": "Engineered for Micron-Level Precision.",
+      "eyebrow_label": "ISO 9001:2015 CERTIFIED \u2022 EST. 2006",
+      "subtitle": "From SV Tools (2006) to MATCUT SOLUTIONS\u2014we manufacture PCD, Solid Carbide (\u03a60.1\u201325 mm), HSS, CBN, Tool Holders, Special Gauges & Fixtures backed by a \u20b920 Cr CNC facility.",
+      "cta_primary_label": "Explore 8 Product Lines",
+      "cta_primary_route": "/products",
+      "cta_secondary_label": "Request Technical Quote",
+      "cta_secondary_route": "/contact",
+      "background_image": "/files/matcut_media/hero_tools_studio.jpg",
+      "display_order": 1
+    },
+    {
+      "name": "MHB-00003",
+      "slide_title": "5-Axis CNC Grinding & Wire-Cut Infrastructure",
+      "eyebrow_label": "20 Cr INR Plant \u2022 28,500 sq.ft RCC Facility",
+      "subtitle": "Equipped with FANUC ROBOCUT, ANCA MX5 Linear, Rollomatic, Widma, and ZOLLER smartCheck 450 metrology.",
+      "cta_primary_label": "View Machinery & QC Lab",
+      "cta_primary_route": "/machinery",
+      "cta_secondary_label": "Contact an Engineer",
+      "cta_secondary_route": "/contact",
+      "background_image": "/files/matcut_media/p25_img02_960x636.jpeg",
+      "display_order": 2
+    },
+    {
+      "name": "MHB-00004",
+      "slide_title": "Tool Re-lapping, Re-tipping & CNC Re-grinding",
+      "eyebrow_label": "Precision Tool Life Extension",
+      "subtitle": "Restore original cutting geometry and edge accuracy on PCD, CBN, and Carbide tooling.",
+      "cta_primary_label": "Explore Services",
+      "cta_primary_route": "/services",
+      "cta_secondary_label": "Request Service Quote",
+      "cta_secondary_route": "/contact",
+      "background_image": "/files/matcut_media/p14_img02_938x426.jpeg",
+      "display_order": 3
+    }
+  ],
+  "highlights": [
+    {
+      "name": "MCH-00005",
+      "label": "Year Founded",
+      "value_display": "2006",
+      "sublabel": "As SV Tools (Rebranded 2021)",
+      "highlight_type": "Milestone",
+      "icon_name": "Calendar",
+      "display_order": 1
+    },
+    {
+      "name": "MCH-00006",
+      "label": "Products",
+      "value_display": "~1,000",
+      "sublabel": "Precision Tooling SKUs",
+      "highlight_type": "Metric",
+      "icon_name": "Wrench",
+      "display_order": 2
+    },
+    {
+      "name": "MCH-00007",
+      "label": "Customers",
+      "value_display": "~2,600",
+      "sublabel": "Industrial Clients Served",
+      "highlight_type": "Metric",
+      "icon_name": "Building2",
+      "display_order": 3
+    },
+    {
+      "name": "MCH-00008",
+      "label": "Employees",
+      "value_display": "60-70",
+      "sublabel": "Skilled Engineers & Technicians",
+      "highlight_type": "Metric",
+      "icon_name": "Users",
+      "display_order": 4
+    },
+    {
+      "name": "MCH-00009",
+      "label": "States Covered",
+      "value_display": "23+ States",
+      "sublabel": "Pan-India Supply Network",
+      "highlight_type": "Metric",
+      "icon_name": "MapPin",
+      "display_order": 5
+    },
+    {
+      "name": "MCH-00010",
+      "label": "Plant Area",
+      "value_display": "28,500 sq.ft",
+      "sublabel": "1,750 sq.mtr RCC Construction",
+      "highlight_type": "Milestone",
+      "icon_name": "Factory",
+      "display_order": 6
+    }
+  ],
+  "categories": [
+    {
+      "name": "pcd-poly-crystalline-diamond",
+      "category_name": "PCD - Poly-Crystalline Diamond",
+      "slug": "pcd-poly-crystalline-diamond",
+      "diameter_range_label": "Custom Profiles",
+      "short_description": "High-wear PCD reamers, inserts, endmills, drills, and VSR-Bite tools.",
+      "banner_image": "/files/matcut_media/p06_img01_431x431.jpeg",
+      "display_order": 1,
+      "product_count": 5
+    },
+    {
+      "name": "solid-carbide",
+      "category_name": "Solid Carbide",
+      "slug": "solid-carbide",
+      "diameter_range_label": "Min Dia 0.1 to Max 25 mm",
+      "short_description": "Precision solid carbide drills, endmills, dovetail and T-slot cutters.",
+      "banner_image": "/files/matcut_media/p07_img01_883x542.jpeg",
+      "display_order": 2,
+      "product_count": 3
+    },
+    {
+      "name": "hss-high-speed-steel",
+      "category_name": "HSS - High Speed Steel",
+      "slug": "hss-high-speed-steel",
+      "diameter_range_label": "Standard & Custom",
+      "short_description": "HSS drills, end mills, reamers, center drills, woodruff, trepanning & side face cutters.",
+      "banner_image": "/files/matcut_media/p10_img04_620x210.jpeg",
+      "display_order": 3,
+      "product_count": 7
+    },
+    {
+      "name": "cbn-cubic-boron-nitride",
+      "category_name": "CBN - Cubic Boron Nitride",
+      "slug": "cbn-cubic-boron-nitride",
+      "diameter_range_label": "Hardened Steel Machining",
+      "short_description": "CBN inserts, VSR Bite (CBN), and CBN reamers for hardened ferrous materials.",
+      "banner_image": "/files/matcut_media/p11_img04_584x409.jpeg",
+      "display_order": 4,
+      "product_count": 3
+    },
+    {
+      "name": "ct-brazed-tools",
+      "category_name": "CT Brazed Tools",
+      "slug": "ct-brazed-tools",
+      "diameter_range_label": "Custom Tipped",
+      "short_description": "Brazed carbide tip tooling engineered for rigid industrial machining.",
+      "banner_image": "/files/matcut_media/p12_img01_499x332.jpeg",
+      "display_order": 5,
+      "product_count": 1
+    },
+    {
+      "name": "tool-holder-cutter",
+      "category_name": "Tool Holder & Cutter",
+      "slug": "tool-holder-cutter",
+      "diameter_range_label": "ISO / Custom Shank",
+      "short_description": "Indexable tool holders, special tools, boring bars, and cutting tool holders.",
+      "banner_image": "/files/matcut_media/p13_img01_522x313.jpeg",
+      "display_order": 6,
+      "product_count": 3
+    },
+    {
+      "name": "special-gauges",
+      "category_name": "Special Gauges",
+      "slug": "special-gauges",
+      "diameter_range_label": "Custom Tolerances",
+      "short_description": "Precision custom-manufactured special gauges for dimensional verification.",
+      "banner_image": "/files/matcut_media/p29_img01_960x1280.jpeg",
+      "display_order": 7,
+      "product_count": 2
+    },
+    {
+      "name": "jigs-and-fixtures",
+      "category_name": "Jigs and Fixtures",
+      "slug": "jigs-and-fixtures",
+      "diameter_range_label": "Automation & Production",
+      "short_description": "Custom machining jigs and fixtures for production lines and automation.",
+      "banner_image": "/files/matcut_media/p27_img01_656x437.jpeg",
+      "display_order": 8,
+      "product_count": 1
+    }
+  ],
+  "services": [
+    {
+      "name": "re-lapping",
+      "service_name": "Re-lapping",
+      "slug": "re-lapping",
+      "summary": "Precision lapping process to restore ultra-smooth surface finish and razor-sharp cutting edges.",
+      "full_description": "",
+      "primary_image": "/files/matcut_media/p14_img01_618x389.jpeg",
+      "process_diagram_image": "/files/matcut_media/p14_img02_938x426.jpeg",
+      "display_order": 1,
+      "steps": [
+        {
+          "step_no": 1,
+          "title": "Surface Conditioning & Slurry Prep",
+          "detail": "Precision lapping plate prepared with free rolling particles and controlled abrasive slurry.",
+          "image": "/files/matcut_media/p14_img02_938x426.jpeg"
+        },
+        {
+          "step_no": 2,
+          "title": "Workpiece & Conditional Ring Alignment",
+          "detail": "Workpiece positioned within conditional rings for uniform flatness and edge geometry.",
+          "image": null
+        },
+        {
+          "step_no": 3,
+          "title": "Embedded Charged Particle Finishing",
+          "detail": "Embedded charged particles achieve mirror-grade cutting edge finish and dimensional accuracy.",
+          "image": null
+        }
+      ]
+    },
+    {
+      "name": "re-tipping",
+      "service_name": "Re-tipping",
+      "slug": "re-tipping",
+      "summary": "3-stage PCD & CBN re-tipping process to restore worn tools to OEM geometry at reduced cost.",
+      "full_description": "",
+      "primary_image": "/files/matcut_media/p14_img04_549x510.jpeg",
+      "process_diagram_image": "/files/matcut_media/p14_img05_636x209.jpeg",
+      "display_order": 2,
+      "steps": [
+        {
+          "step_no": 1,
+          "title": "A - Used Tip Inspection",
+          "detail": "Incoming inspection of worn PCD/CBN tool body, pocket integrity, and runout.",
+          "image": null
+        },
+        {
+          "step_no": 2,
+          "title": "B - Worn Tip Removed",
+          "detail": "Controlled thermal de-brazing and precision pocket cleaning.",
+          "image": null
+        },
+        {
+          "step_no": 3,
+          "title": "C - New Tip Brazed & Precision Ground",
+          "detail": "Fresh PCD/CBN blank brazed and CNC ground + inspected on ZOLLER smartCheck.",
+          "image": "/files/matcut_media/p14_img05_636x209.jpeg"
+        }
+      ]
+    },
+    {
+      "name": "re-grinding",
+      "service_name": "Re-grinding",
+      "slug": "re-grinding",
+      "summary": "5-axis CNC tool & cutter re-grinding to restore original flute geometry and cutting edge life.",
+      "full_description": "",
+      "primary_image": "/files/matcut_media/p14_img06_708x274.jpeg",
+      "process_diagram_image": "/files/matcut_media/p14_img03_300x168.jpeg",
+      "display_order": 3,
+      "steps": [
+        {
+          "step_no": 1,
+          "title": "Incoming Tool Metrology",
+          "detail": "Measure wear, concentricity, and flute geometry before re-grinding.",
+          "image": null
+        },
+        {
+          "step_no": 2,
+          "title": "5-Axis CNC Re-grinding",
+          "detail": "Precision re-grinding on ANCA MX5 Linear, Rollomatic, or EWAG RS15.",
+          "image": null
+        },
+        {
+          "step_no": 3,
+          "title": "Final Optical QC Sign-off",
+          "detail": "100% dimensional verification on ZOLLER smartCheck 450 & Nikon microscope.",
+          "image": null
+        }
+      ]
+    }
+  ],
+  "industries": [
+    {
+      "name": "automotive-industry",
+      "industry_name": "Automotive Industry",
+      "slug": "automotive-industry",
+      "summary": "Precision PCD, CBN, and Solid Carbide tooling for powertrain, braking, and chassis components.",
+      "full_description": "",
+      "banner_image": null,
+      "is_primary_sector": 1,
+      "display_order": 1
+    },
+    {
+      "name": "defence-sector",
+      "industry_name": "Defence Sector",
+      "slug": "defence-sector",
+      "summary": "High-reliability custom cutting tools and gauges for defence manufacturing.",
+      "full_description": "",
+      "banner_image": null,
+      "is_primary_sector": 1,
+      "display_order": 2
+    },
+    {
+      "name": "aerospace-industry",
+      "industry_name": "Aerospace Industry",
+      "slug": "aerospace-industry",
+      "summary": "Tight-tolerance tools for aerospace alloys, composites, and structural parts.",
+      "full_description": "",
+      "banner_image": null,
+      "is_primary_sector": 1,
+      "display_order": 3
+    },
+    {
+      "name": "energy-sector",
+      "industry_name": "Energy Sector",
+      "slug": "energy-sector",
+      "summary": "Heavy-duty tooling solutions for power generation and energy equipment.",
+      "full_description": "",
+      "banner_image": null,
+      "is_primary_sector": 1,
+      "display_order": 4
+    },
+    {
+      "name": "jewellery-products",
+      "industry_name": "Jewellery Products",
+      "slug": "jewellery-products",
+      "summary": "Ultra-fine PCD and diamond-tipped tooling for precision jewellery machining.",
+      "full_description": "",
+      "banner_image": null,
+      "is_primary_sector": 1,
+      "display_order": 5
+    },
+    {
+      "name": "medical-commercial",
+      "industry_name": "Medical Commercial",
+      "slug": "medical-commercial",
+      "summary": "Micro-diameter solid carbide drills and endmills for medical components.",
+      "full_description": "",
+      "banner_image": null,
+      "is_primary_sector": 1,
+      "display_order": 6
+    },
+    {
+      "name": "agriculture-sector",
+      "industry_name": "Agriculture Sector",
+      "slug": "agriculture-sector",
+      "summary": "Durable HSS, carbide, and brazed tools for agricultural machinery.",
+      "full_description": "",
+      "banner_image": null,
+      "is_primary_sector": 1,
+      "display_order": 7
+    },
+    {
+      "name": "mold-and-die",
+      "industry_name": "Mold and Die",
+      "slug": "mold-and-die",
+      "summary": "High-precision profile cutters, endmills, and gauges for mold and die makers.",
+      "full_description": "",
+      "banner_image": null,
+      "is_primary_sector": 0,
+      "display_order": 8
+    },
+    {
+      "name": "small-part-machining",
+      "industry_name": "Small Part Machining",
+      "slug": "small-part-machining",
+      "summary": "Micro-tooling from 0.1 mm diameter for Swiss-type and small-part machining.",
+      "full_description": "",
+      "banner_image": null,
+      "is_primary_sector": 0,
+      "display_order": 9
+    }
+  ],
+  "departments": [
+    {
+      "name": "pcd-department",
+      "department_name": "PCD Department",
+      "slug": "pcd-department",
+      "summary": "Wire-cut EDM, surface, cylindrical, and precision PCD/CBN tool grinding infrastructure.",
+      "machine_count_label": "6 Machines",
+      "banner_image": "/files/matcut_media/p18_img01_640x731.jpeg",
+      "display_order": 1
+    },
+    {
+      "name": "carbide-section",
+      "department_name": "Carbide Section",
+      "slug": "carbide-section",
+      "summary": "Multi-axis CNC tool & cutter grinders including ANCA MX5 Linear, Rollomatic, Widma, and CNC TGT.",
+      "machine_count_label": "8 Machine Lines",
+      "banner_image": "/files/matcut_media/p23_img01_598x724.jpeg",
+      "display_order": 2
+    },
+    {
+      "name": "tool-holder-section",
+      "department_name": "Tool Holder Section",
+      "slug": "tool-holder-section",
+      "summary": "5-Axis Vertical Machining Centre (BFW Agni+ BMV 45 TC 24) and Universal Milling.",
+      "machine_count_label": "2 Machines",
+      "banner_image": "/files/matcut_media/p27_img01_656x437.jpeg",
+      "display_order": 3
+    },
+    {
+      "name": "gauges-fixtures-section",
+      "department_name": "Gauges & Fixtures Section",
+      "slug": "gauges-fixtures-section",
+      "summary": "Dedicated facility equipped with all-new precision machinery for Special Gauges, Jigs, Fixtures, and Production Line Automation.",
+      "machine_count_label": "Dedicated Facility",
+      "banner_image": "/files/matcut_media/p29_img01_960x1280.jpeg",
+      "display_order": 4
+    },
+    {
+      "name": "quality-check-lab",
+      "department_name": "Quality Check Lab",
+      "slug": "quality-check-lab",
+      "summary": "ISO 9001:2015 metrology lab featuring ZOLLER smartCheck 450, Nikon optical systems, Keyence micrometers, and laser marking.",
+      "machine_count_label": "10 Inspection Systems",
+      "banner_image": "/files/matcut_media/p30_img01_690x960.jpeg",
+      "display_order": 5
+    }
+  ],
+  "clients": [
+    {
+      "name": "HL Mando",
+      "client_name": "HL Mando",
+      "logo": "/files/matcut_media/clients/hl-mando.svg",
+      "industry": "automotive-industry",
+      "display_order": 1
+    },
+    {
+      "name": "Tata Electronics",
+      "client_name": "Tata Electronics",
+      "logo": "/files/matcut_media/clients/tata-electronics-logo.svg",
+      "industry": "automotive-industry",
+      "display_order": 2
+    },
+    {
+      "name": "Salcomp",
+      "client_name": "Salcomp",
+      "logo": "/files/matcut_media/clients/salcomp.png",
+      "industry": "small-part-machining",
+      "display_order": 3
+    },
+    {
+      "name": "PMI Engineering",
+      "client_name": "PMI Engineering",
+      "logo": "/files/matcut_media/clients/pmi-engineering.png",
+      "industry": "automotive-industry",
+      "display_order": 4
+    },
+    {
+      "name": "Eaton",
+      "client_name": "Eaton",
+      "logo": "/files/matcut_media/clients/eaton.svg",
+      "industry": "energy-sector",
+      "display_order": 5
+    },
+    {
+      "name": "ZF Rane",
+      "client_name": "ZF Rane",
+      "logo": "/files/matcut_media/clients/zf-rane.svg",
+      "industry": "automotive-industry",
+      "display_order": 6
+    },
+    {
+      "name": "Delphi TVS",
+      "client_name": "Delphi TVS",
+      "logo": "/files/matcut_media/clients/delphi-tvs-logo.png",
+      "industry": "automotive-industry",
+      "display_order": 7
+    },
+    {
+      "name": "SFL",
+      "client_name": "SFL",
+      "logo": "/files/matcut_media/clients/sfl.png",
+      "industry": "automotive-industry",
+      "display_order": 8
+    },
+    {
+      "name": "PSA Avtec",
+      "client_name": "PSA Avtec",
+      "logo": "/files/matcut_media/clients/psa-avtec.png",
+      "industry": "automotive-industry",
+      "display_order": 9
+    },
+    {
+      "name": "Yamaha",
+      "client_name": "Yamaha",
+      "logo": "/files/matcut_media/clients/yamaha.png",
+      "industry": "automotive-industry",
+      "display_order": 10
+    },
+    {
+      "name": "Titan Aerospace",
+      "client_name": "Titan Aerospace",
+      "logo": "/files/matcut_media/clients/titan-aerospace.png",
+      "industry": "aerospace-industry",
+      "display_order": 11
+    }
+  ]
+}

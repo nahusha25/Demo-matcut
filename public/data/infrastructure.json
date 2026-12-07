@@ -1,0 +1,658 @@
+{
+  "plant_summary": {
+    "plant_investment_text": "Approx. 20 Cr INR",
+    "construction_area_sqmtr": "1,750 sq.mtr",
+    "rcc_area_sqft": "28,500 sq.ft"
+  },
+  "departments": [
+    {
+      "name": "pcd-department",
+      "department_name": "PCD Department",
+      "slug": "pcd-department",
+      "summary": "Wire-cut EDM, surface, cylindrical, and precision PCD/CBN tool grinding infrastructure.",
+      "machine_count_label": "6 Machines",
+      "banner_image": "/files/matcut_media/p18_img01_640x731.jpeg",
+      "display_order": 1,
+      "machines": [
+        {
+          "name": "MM-00012",
+          "machine_name": "FANUC ROBOCUT Alpha-C400iB",
+          "department": "pcd-department",
+          "make": "FANUC",
+          "model": "Alpha-C400iB",
+          "origin_country": "Japan",
+          "quantity": 1,
+          "serial_number": "",
+          "application": "High Precision Wire Cut Machine for cutting PCD & CBN blanks as per profile.",
+          "photo": "/files/matcut_media/p18_img01_640x731.jpeg",
+          "display_order": 1,
+          "specs": [
+            {
+              "parameter": "Controller",
+              "value": "FANUC Series 31i-WB",
+              "unit": "",
+              "sort_order": 1
+            },
+            {
+              "parameter": "Wire Size",
+              "value": "0.2",
+              "unit": "mm",
+              "sort_order": 2
+            },
+            {
+              "parameter": "Features",
+              "value": "AWF2 Auto Wire Feeding, Submerged 5-Axis",
+              "unit": "",
+              "sort_order": 3
+            }
+          ]
+        },
+        {
+          "name": "MM-00013",
+          "machine_name": "Sparkonix EDM",
+          "department": "pcd-department",
+          "make": "Sparkonix",
+          "model": "EDM Drill",
+          "origin_country": "India",
+          "quantity": 1,
+          "serial_number": "",
+          "application": "EDM Drilling with deformation-free stability & accuracy.",
+          "photo": "/files/matcut_media/p19_img01_640x720.jpeg",
+          "display_order": 2,
+          "specs": [
+            {
+              "parameter": "Electrode Pipe Dia",
+              "value": "0.3 - 3.0",
+              "unit": "mm",
+              "sort_order": 1
+            },
+            {
+              "parameter": "Max Drilling Depth",
+              "value": "300",
+              "unit": "mm",
+              "sort_order": 2
+            },
+            {
+              "parameter": "Shut Height",
+              "value": "80",
+              "unit": "mm",
+              "sort_order": 3
+            }
+          ]
+        },
+        {
+          "name": "MM-00014",
+          "machine_name": "Okamoto ACC-450DXA",
+          "department": "pcd-department",
+          "make": "Okamoto",
+          "model": "ACC-450DXA",
+          "origin_country": "Japan",
+          "quantity": 1,
+          "serial_number": "",
+          "application": "Tight Tolerance Surface Grinder for precision flat grinding.",
+          "photo": "/files/matcut_media/p20_img01_640x720.jpeg",
+          "display_order": 3,
+          "specs": [
+            {
+              "parameter": "Table Size",
+              "value": "450 x 150",
+              "unit": "mm",
+              "sort_order": 1
+            },
+            {
+              "parameter": "Control",
+              "value": "Full Automatic 3-Axes",
+              "unit": "",
+              "sort_order": 2
+            },
+            {
+              "parameter": "Power",
+              "value": "415V, 50Hz, 3PH AC",
+              "unit": "",
+              "sort_order": 3
+            }
+          ]
+        },
+        {
+          "name": "MM-00015",
+          "machine_name": "Micrometric GCE/U350",
+          "department": "pcd-department",
+          "make": "Micrometric",
+          "model": "GCE/U350",
+          "origin_country": "India",
+          "quantity": 1,
+          "serial_number": "",
+          "application": "Precision Cylindrical Grinding Machine.",
+          "photo": "/files/matcut_media/p21_img01_640x720.jpeg",
+          "display_order": 4,
+          "specs": [
+            {
+              "parameter": "Swing Dia",
+              "value": "350",
+              "unit": "mm",
+              "sort_order": 1
+            },
+            {
+              "parameter": "Admit Between Centres",
+              "value": "500/800/1200 (ABC 630)",
+              "unit": "mm",
+              "sort_order": 2
+            },
+            {
+              "parameter": "Max Wheel x Width",
+              "value": "400(500) x 50(80)",
+              "unit": "mm",
+              "sort_order": 3
+            },
+            {
+              "parameter": "Wheel Surface Speed",
+              "value": "33(45)",
+              "unit": "m/sec",
+              "sort_order": 4
+            },
+            {
+              "parameter": "OD / ID Range",
+              "value": "6 - 160 OD / 6 - 140 ID",
+              "unit": "mm",
+              "sort_order": 5
+            }
+          ]
+        },
+        {
+          "name": "MM-00016",
+          "machine_name": "EWAG RS15",
+          "department": "pcd-department",
+          "make": "EWAG",
+          "model": "RS15",
+          "origin_country": "Switzerland",
+          "quantity": 1,
+          "serial_number": "",
+          "application": "Precision PCD Tool Grinding.",
+          "photo": "/files/matcut_media/machines/ewag_rs15.jpg",
+          "display_order": 5,
+          "specs": [
+            {
+              "parameter": "Origin",
+              "value": "Switzerland",
+              "unit": "",
+              "sort_order": 1
+            }
+          ]
+        },
+        {
+          "name": "MM-00017",
+          "machine_name": "OD Grinding Machine",
+          "department": "pcd-department",
+          "make": "Standard",
+          "model": "OD Grinder",
+          "origin_country": "",
+          "quantity": 1,
+          "serial_number": "",
+          "application": "Outer diameter precision grinding in PCD Department.",
+          "photo": "/files/matcut_media/machines/od_grinding_machine.jpg",
+          "display_order": 6,
+          "specs": []
+        }
+      ]
+    },
+    {
+      "name": "carbide-section",
+      "department_name": "Carbide Section",
+      "slug": "carbide-section",
+      "summary": "Multi-axis CNC tool & cutter grinders including ANCA MX5 Linear, Rollomatic, Widma, and CNC TGT.",
+      "machine_count_label": "8 Machine Lines",
+      "banner_image": "/files/matcut_media/p23_img01_598x724.jpeg",
+      "display_order": 2,
+      "machines": [
+        {
+          "name": "MM-00018",
+          "machine_name": "ANCA MX5 Linear",
+          "department": "carbide-section",
+          "make": "ANCA",
+          "model": "MX5 Linear",
+          "origin_country": "Australia",
+          "quantity": 2,
+          "serial_number": "152429",
+          "application": "CNC Tool & Cutter Grinder with Robocut Accessories (Facet, Radial relief, Multi-facet drill points, Multiple flutes).",
+          "photo": "/files/matcut_media/p23_img01_598x724.jpeg",
+          "display_order": 7,
+          "specs": [
+            {
+              "parameter": "Serial No",
+              "value": "152429",
+              "unit": "",
+              "sort_order": 1
+            },
+            {
+              "parameter": "Accessories",
+              "value": "Robocut Accessories",
+              "unit": "",
+              "sort_order": 2
+            },
+            {
+              "parameter": "Capabilities",
+              "value": "Facet, Radial relief, Multi-facet, Multiple flutes",
+              "unit": "",
+              "sort_order": 3
+            }
+          ]
+        },
+        {
+          "name": "MM-00019",
+          "machine_name": "Rollomatic CNC Grinding Machine",
+          "department": "carbide-section",
+          "make": "Rollomatic",
+          "model": "CNC Grinder",
+          "origin_country": "Switzerland",
+          "quantity": 4,
+          "serial_number": "",
+          "application": "High-precision Swiss CNC tool grinding.",
+          "photo": "/files/matcut_media/machines/rollomatic_cnc_grinder.jpg",
+          "display_order": 8,
+          "specs": [
+            {
+              "parameter": "Quantity",
+              "value": "4",
+              "unit": "Units",
+              "sort_order": 1
+            }
+          ]
+        },
+        {
+          "name": "MM-00020",
+          "machine_name": "Widma CNC Grinding Machine",
+          "department": "carbide-section",
+          "make": "Widma",
+          "model": "CNC Grinder",
+          "origin_country": "India",
+          "quantity": 1,
+          "serial_number": "",
+          "application": "CNC tool and cutter grinding in Carbide Section.",
+          "photo": "/files/matcut_media/machines/widma_cnc_grinder.jpg",
+          "display_order": 9,
+          "specs": []
+        },
+        {
+          "name": "MM-00021",
+          "machine_name": "CNC TGT 6-Axis Genius",
+          "department": "carbide-section",
+          "make": "TGT",
+          "model": "6-Axis Genius",
+          "origin_country": "",
+          "quantity": 1,
+          "serial_number": "",
+          "application": "6-Axis CNC tool grinding.",
+          "photo": "/files/matcut_media/p24_img01_640x720.jpeg",
+          "display_order": 10,
+          "specs": [
+            {
+              "parameter": "Control",
+              "value": "6-Axis CNC",
+              "unit": "",
+              "sort_order": 1
+            },
+            {
+              "parameter": "Diameter Range",
+              "value": "2 - 55",
+              "unit": "mm",
+              "sort_order": 2
+            }
+          ]
+        },
+        {
+          "name": "MM-00022",
+          "machine_name": "Micrometric GCU 350x500 & ECO 200 E",
+          "department": "carbide-section",
+          "make": "Micrometric",
+          "model": "GCU 350x500 / ECO 200 E",
+          "origin_country": "India",
+          "quantity": 1,
+          "serial_number": "",
+          "application": "Precision cylindrical grinding for carbide blanks and shanks.",
+          "photo": "/files/matcut_media/p25_img01_580x353.jpeg",
+          "display_order": 11,
+          "specs": [
+            {
+              "parameter": "Min OD / ID",
+              "value": "6 / 6",
+              "unit": "mm",
+              "sort_order": 1
+            },
+            {
+              "parameter": "Max ID / OD",
+              "value": "140 / 160",
+              "unit": "mm",
+              "sort_order": 2
+            },
+            {
+              "parameter": "ABC",
+              "value": "630",
+              "unit": "mm",
+              "sort_order": 3
+            }
+          ]
+        },
+        {
+          "name": "MM-00023",
+          "machine_name": "Koebau Multimat Centerless Grinding Machine",
+          "department": "carbide-section",
+          "make": "Koebau",
+          "model": "Multimat",
+          "origin_country": "Germany",
+          "quantity": 1,
+          "serial_number": "",
+          "application": "Precision centerless grinding for carbide rods and blanks.",
+          "photo": "/files/matcut_media/p26_img01_640x377.jpeg",
+          "display_order": 12,
+          "specs": [
+            {
+              "parameter": "Length Range",
+              "value": "50 - 300",
+              "unit": "mm",
+              "sort_order": 1
+            }
+          ]
+        },
+        {
+          "name": "MM-00024",
+          "machine_name": "Machinnomation Parting Semiautomatic",
+          "department": "carbide-section",
+          "make": "Machinnomation",
+          "model": "Semiautomatic",
+          "origin_country": "",
+          "quantity": 1,
+          "serial_number": "",
+          "application": "Semiautomatic carbide rod parting machine.",
+          "photo": "/files/matcut_media/p26_img02_572x343.jpeg",
+          "display_order": 13,
+          "specs": [
+            {
+              "parameter": "Diameter Range",
+              "value": "1.0 - 50",
+              "unit": "mm",
+              "sort_order": 1
+            },
+            {
+              "parameter": "Length Range",
+              "value": "5 - 300",
+              "unit": "mm",
+              "sort_order": 2
+            }
+          ]
+        },
+        {
+          "name": "MM-00025",
+          "machine_name": "Optical Profile Grinder",
+          "department": "carbide-section",
+          "make": "Standard",
+          "model": "Optical Profile",
+          "origin_country": "",
+          "quantity": 1,
+          "serial_number": "",
+          "application": "Precision optical profile grinding.",
+          "photo": "/files/matcut_media/machines/optical_profile_grinder.jpg",
+          "display_order": 14,
+          "specs": []
+        }
+      ]
+    },
+    {
+      "name": "tool-holder-section",
+      "department_name": "Tool Holder Section",
+      "slug": "tool-holder-section",
+      "summary": "5-Axis Vertical Machining Centre (BFW Agni+ BMV 45 TC 24) and Universal Milling.",
+      "machine_count_label": "2 Machines",
+      "banner_image": "/files/matcut_media/p27_img01_656x437.jpeg",
+      "display_order": 3,
+      "machines": [
+        {
+          "name": "MM-00026",
+          "machine_name": "BFW Agni+ BMV 45 TC 24 (5-Axis VMC)",
+          "department": "tool-holder-section",
+          "make": "BFW",
+          "model": "Agni+ BMV 45 TC 24",
+          "origin_country": "India",
+          "quantity": 1,
+          "serial_number": "",
+          "application": "5-Axis Vertical Machining Centre with U Cam 5-axis rotary table.",
+          "photo": "/files/matcut_media/p27_img01_656x437.jpeg",
+          "display_order": 15,
+          "specs": [
+            {
+              "parameter": "5-Axis Rotary Make",
+              "value": "U Cam",
+              "unit": "",
+              "sort_order": 1
+            },
+            {
+              "parameter": "Table Size",
+              "value": "800 x 500",
+              "unit": "mm",
+              "sort_order": 2
+            },
+            {
+              "parameter": "X-Axis Travel",
+              "value": "600",
+              "unit": "mm",
+              "sort_order": 3
+            },
+            {
+              "parameter": "Y-Axis Travel",
+              "value": "500",
+              "unit": "mm",
+              "sort_order": 4
+            },
+            {
+              "parameter": "Z-Axis Travel",
+              "value": "500",
+              "unit": "mm",
+              "sort_order": 5
+            },
+            {
+              "parameter": "A-Axis",
+              "value": "360",
+              "unit": "Degrees",
+              "sort_order": 6
+            },
+            {
+              "parameter": "B-Axis",
+              "value": "-90 to +15",
+              "unit": "Degrees",
+              "sort_order": 7
+            }
+          ]
+        },
+        {
+          "name": "MM-00027",
+          "machine_name": "Bharat Fritz Werner (BFW) Universal Milling Machine",
+          "department": "tool-holder-section",
+          "make": "BFW",
+          "model": "Universal Milling",
+          "origin_country": "India",
+          "quantity": 1,
+          "serial_number": "",
+          "application": "Universal milling machine for tool holder and fixture bodies.",
+          "photo": "/files/matcut_media/machines/bfw_universal_milling.jpg",
+          "display_order": 16,
+          "specs": []
+        }
+      ]
+    },
+    {
+      "name": "gauges-fixtures-section",
+      "department_name": "Gauges & Fixtures Section",
+      "slug": "gauges-fixtures-section",
+      "summary": "Dedicated facility equipped with all-new precision machinery for Special Gauges, Jigs, Fixtures, and Production Line Automation.",
+      "machine_count_label": "Dedicated Facility",
+      "banner_image": "/files/matcut_media/p29_img01_960x1280.jpeg",
+      "display_order": 4,
+      "machines": []
+    },
+    {
+      "name": "quality-check-lab",
+      "department_name": "Quality Check Lab",
+      "slug": "quality-check-lab",
+      "summary": "ISO 9001:2015 metrology lab featuring ZOLLER smartCheck 450, Nikon optical systems, Keyence micrometers, and laser marking.",
+      "machine_count_label": "10 Inspection Systems",
+      "banner_image": "/files/matcut_media/p30_img01_690x960.jpeg",
+      "display_order": 5,
+      "machines": [
+        {
+          "name": "MM-00028",
+          "machine_name": "ZOLLER smartCheck 450",
+          "department": "quality-check-lab",
+          "make": "ZOLLER",
+          "model": "smartCheck 450",
+          "origin_country": "Germany",
+          "quantity": 1,
+          "serial_number": "",
+          "application": "Universal tool inspection, presetting & high-precision measurement.",
+          "photo": "/files/matcut_media/p30_img02_850x960.jpeg",
+          "display_order": 17,
+          "specs": [
+            {
+              "parameter": "Application",
+              "value": "Universal tool inspection & presetting",
+              "unit": "",
+              "sort_order": 1
+            }
+          ]
+        },
+        {
+          "name": "MM-00029",
+          "machine_name": "DynaScan Horizontal Profile Projector",
+          "department": "quality-check-lab",
+          "make": "DynaScan",
+          "model": "Horizontal",
+          "origin_country": "India",
+          "quantity": 1,
+          "serial_number": "",
+          "application": "Optical horizontal profile inspection.",
+          "photo": "/files/matcut_media/p29_img01_960x1280.jpeg",
+          "display_order": 18,
+          "specs": []
+        },
+        {
+          "name": "MM-00030",
+          "machine_name": "Nikon Profile Projector",
+          "department": "quality-check-lab",
+          "make": "Nikon",
+          "model": "Profile Projector",
+          "origin_country": "Japan",
+          "quantity": 1,
+          "serial_number": "",
+          "application": "Precision optical profile measurement.",
+          "photo": "",
+          "display_order": 19,
+          "specs": []
+        },
+        {
+          "name": "MM-00031",
+          "machine_name": "Nikon E-Max",
+          "department": "quality-check-lab",
+          "make": "Nikon",
+          "model": "E-Max",
+          "origin_country": "Japan",
+          "quantity": 1,
+          "serial_number": "",
+          "application": "Optical measurement system.",
+          "photo": "/files/matcut_media/p29_img03_697x709.jpeg",
+          "display_order": 20,
+          "specs": []
+        },
+        {
+          "name": "MM-00032",
+          "machine_name": "Nikon Measuring Microscope",
+          "department": "quality-check-lab",
+          "make": "Nikon",
+          "model": "Measuring Microscope",
+          "origin_country": "Japan",
+          "quantity": 1,
+          "serial_number": "",
+          "application": "High-magnification cutting edge inspection.",
+          "photo": "/files/matcut_media/p30_img01_690x960.jpeg",
+          "display_order": 21,
+          "specs": []
+        },
+        {
+          "name": "MM-00033",
+          "machine_name": "Keyence Optical Micrometer Suite",
+          "department": "quality-check-lab",
+          "make": "Keyence",
+          "model": "LS-7601 / LS-7070M / LS-C3A / LS-C3AM / LS-H1W CCD",
+          "origin_country": "Japan",
+          "quantity": 1,
+          "serial_number": "",
+          "application": "High-speed optical laser micrometer suite.",
+          "photo": "",
+          "display_order": 22,
+          "specs": [
+            {
+              "parameter": "Models",
+              "value": "LS-7601, LS-7070M, LS-C3A, LS-C3AM, LS-H1W CCD",
+              "unit": "",
+              "sort_order": 1
+            }
+          ]
+        },
+        {
+          "name": "MM-00034",
+          "machine_name": "Angel Fibre Laser Marking Machine",
+          "department": "quality-check-lab",
+          "make": "Angel Machines",
+          "model": "Fibre Laser",
+          "origin_country": "India",
+          "quantity": 1,
+          "serial_number": "",
+          "application": "Permanent precision tool marking & traceability.",
+          "photo": "/files/matcut_media/p29_img02_728x960.jpeg",
+          "display_order": 23,
+          "specs": []
+        },
+        {
+          "name": "MM-00035",
+          "machine_name": "Dial & Carbide Slip Gauge Set",
+          "department": "quality-check-lab",
+          "make": "Standard",
+          "model": "Slip Gauge Set",
+          "origin_country": "",
+          "quantity": 1,
+          "serial_number": "",
+          "application": "Dimensional verification.",
+          "photo": "/files/matcut_media/machines/slip_gauge_set.jpg",
+          "display_order": 24,
+          "specs": []
+        },
+        {
+          "name": "MM-00036",
+          "machine_name": "Bench Center",
+          "department": "quality-check-lab",
+          "make": "Standard",
+          "model": "Bench Center",
+          "origin_country": "",
+          "quantity": 1,
+          "serial_number": "",
+          "application": "Runout and concentricity inspection.",
+          "photo": "/files/matcut_media/p30_img04_585x469.jpeg",
+          "display_order": 25,
+          "specs": []
+        },
+        {
+          "name": "MM-00037",
+          "machine_name": "Hardness Tester",
+          "department": "quality-check-lab",
+          "make": "Standard",
+          "model": "Hardness Tester",
+          "origin_country": "",
+          "quantity": 1,
+          "serial_number": "",
+          "application": "Material and carbide/HSS hardness validation.",
+          "photo": "/files/matcut_media/p30_img03_248x172.jpeg",
+          "display_order": 26,
+          "specs": []
+        }
+      ]
+    }
+  ],
+  "total_machines": 26
+}

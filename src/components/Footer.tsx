@@ -1,153 +1,194 @@
-import React from 'react';
-import { ShieldCheck, Wrench, Factory, ArrowUpRight } from 'lucide-react';
-import { MatcutLogo } from './MatcutLogo';
-import type { PageRoute } from './Header';
-import { PRODUCT_CATEGORIES } from '../data/products';
-import { COMPANY_INFO } from '../data/company';
+import React from "react";
+import { Link } from "react-router-dom";
+import { ShieldCheck, Phone, Mail, MapPin, Clock, MessageSquare } from "lucide-react";
+import type { ProductCategory, WebsiteSettings } from "../types";
 
 interface FooterProps {
-  onNavigate: (page: PageRoute, categorySlug?: string) => void;
-  onOpenQuote: (prefillItem?: string) => void;
+  settings: WebsiteSettings;
+  categories: ProductCategory[];
+  onOpenQuickRfq: (type?: string) => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote }) => {
+export const Footer: React.FC<FooterProps> = ({
+  settings,
+  categories,
+  onOpenQuickRfq,
+}) => {
+  const hasAnyContact = Boolean(
+    settings.contact_phone ||
+      settings.whatsapp_number ||
+      settings.contact_email ||
+      settings.factory_address ||
+      settings.working_hours
+  );
+
   return (
-    <footer className="bg-matcut-steel-darker text-gray-300">
-      <div className="container-x py-12 lg:py-16">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
-          {/* Brand Column */}
-          <div className="space-y-4">
-            <MatcutLogo dark />
-            <p className="text-sm leading-relaxed text-gray-300">
-              Founded in {COMPANY_INFO.foundedYear} as {COMPANY_INFO.formerName} and rebranded to{' '}
-              <strong className="text-white">{COMPANY_INFO.name}</strong> in{' '}
-              {COMPANY_INFO.rebrandedYear}. Serving precision manufacturing across 23+ states in India.
-            </p>
-            <div className="inline-flex items-center gap-2 rounded-lg border border-matcut-gold/40 bg-matcut-gold/10 px-3 py-1.5 text-xs font-semibold text-matcut-gold">
-              <ShieldCheck className="h-4 w-4 text-matcut-gold" />
-              {COMPANY_INFO.certification} Certified
+    <footer className="bg-[#1F2933] text-slate-300 border-t border-slate-800">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        {/* Brand & Guarantee */}
+        <div>
+          <div className="flex items-center gap-3 mb-4">
+            {settings.brand_logo && (
+              <div className="bg-[#FAF8F2] p-1.5 rounded-lg">
+                <img
+                  src={settings.brand_logo}
+                  alt={settings.company_name}
+                  className="h-10 w-auto object-contain"
+                />
+              </div>
+            )}
+            <div>
+              <div className="text-base font-bold text-white tracking-tight">
+                {settings.company_name}
+              </div>
+              <div className="text-[11px] text-slate-400 uppercase tracking-wider tabular-nums">
+                Est. {settings.founded_year || 2006}
+                {settings.former_name ? ` • Formerly ${settings.former_name}` : ""}
+              </div>
             </div>
           </div>
+          <p className="text-xs text-slate-400 leading-relaxed mb-4">
+            {settings.footer_tagline ||
+              "Precision Cutting Tooling & Engineering Solutions."}
+          </p>
+          <div className="inline-flex items-center gap-2 px-2.5 py-1.5 bg-[#1D3557] border border-slate-700 rounded-lg text-xs text-slate-100">
+            <ShieldCheck className="w-4 h-4 text-[#D4A64A] shrink-0" />
+            <span>{settings.iso_certification_label || "ISO 9001:2015 Certified"}</span>
+          </div>
+        </div>
 
-          {/* Product Categories */}
-          <div>
-            <h3 className="mb-4 text-sm font-bold uppercase tracking-wider text-white">
-              Our Products
-            </h3>
-            <ul className="space-y-2 text-sm">
-              {PRODUCT_CATEGORIES.map((cat) => (
-                <li key={cat.id}>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('products', cat.slug)}
-                    className="inline-flex items-center gap-1 text-slate-400 transition-colors hover:text-white"
-                  >
-                    <span>{cat.shortName}</span>
-                    <ArrowUpRight className="h-3 w-3 opacity-60" />
-                  </button>
+        {/* Product Categories */}
+        <div>
+          <h3 className="text-[11px] font-bold uppercase tracking-widest text-[#D4A64A] mb-3 pb-2 border-b border-slate-800">
+            Product Categories
+          </h3>
+          <ul className="space-y-1.5">
+            {categories.map((cat) => (
+              <li key={cat.slug}>
+                <Link
+                  to={`/products?category=${encodeURIComponent(cat.slug)}`}
+                  className="text-xs text-slate-300 hover:text-white transition-colors"
+                >
+                  {cat.category_name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Quick Links */}
+        <div>
+          <h3 className="text-[11px] font-bold uppercase tracking-widest text-[#D4A64A] mb-3 pb-2 border-b border-slate-800">
+            Engineering &amp; Support
+          </h3>
+          <ul className="space-y-2 text-xs text-slate-300">
+            <li>
+              <Link to="/infrastructure" className="hover:text-white transition-colors">
+                Machinery &amp; QC Lab
+              </Link>
+            </li>
+            <li>
+              <Link to="/services" className="hover:text-white transition-colors">
+                Re-lapping, Re-tipping &amp; Re-grinding
+              </Link>
+            </li>
+            <li>
+              <Link to="/industries" className="hover:text-white transition-colors">
+                Industries Served
+              </Link>
+            </li>
+            <li>
+              <Link to="/about" className="hover:text-white transition-colors">
+                About MATCUT SOLUTIONS
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/contact"
+                className="text-[#D4A64A] hover:text-[#BE9036] font-semibold transition-colors"
+              >
+                Contact an Application Engineer
+              </Link>
+            </li>
+          </ul>
+        </div>
+
+        {/* Dynamic Contact Block */}
+        <div>
+          <h3 className="text-[11px] font-bold uppercase tracking-widest text-[#D4A64A] mb-3 pb-2 border-b border-slate-800">
+            {hasAnyContact ? "Plant & Contact" : "Technical Inquiries"}
+          </h3>
+          {hasAnyContact ? (
+            <ul className="space-y-2.5 text-xs text-slate-300">
+              {settings.factory_address && (
+                <li className="flex items-start gap-2">
+                  <MapPin className="w-4 h-4 text-[#D4A64A] shrink-0 mt-0.5" />
+                  <span>{settings.factory_address}</span>
                 </li>
-              ))}
+              )}
+              {settings.contact_phone && (
+                <li className="flex items-center gap-2 tabular-nums">
+                  <Phone className="w-4 h-4 text-[#D4A64A] shrink-0" />
+                  <a href={`tel:${settings.contact_phone}`} className="hover:text-white">
+                    {settings.contact_phone}
+                  </a>
+                </li>
+              )}
+              {settings.whatsapp_number && (
+                <li className="flex items-center gap-2 tabular-nums">
+                  <MessageSquare className="w-4 h-4 text-[#D4A64A] shrink-0" />
+                  <a
+                    href={`https://wa.me/${settings.whatsapp_number.replace(/[^0-9]/g, "")}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hover:text-white"
+                  >
+                    {settings.whatsapp_number}
+                  </a>
+                </li>
+              )}
+              {settings.contact_email && (
+                <li className="flex items-center gap-2">
+                  <Mail className="w-4 h-4 text-[#D4A64A] shrink-0" />
+                  <a href={`mailto:${settings.contact_email}`} className="hover:text-white">
+                    {settings.contact_email}
+                  </a>
+                </li>
+              )}
+              {settings.working_hours && (
+                <li className="flex items-center gap-2">
+                  <Clock className="w-4 h-4 text-[#D4A64A] shrink-0" />
+                  <span>{settings.working_hours}</span>
+                </li>
+              )}
             </ul>
-          </div>
-
-          {/* Services & Infrastructure */}
-          <div>
-            <h3 className="mb-4 text-sm font-bold uppercase tracking-wider text-white">
-              Services &amp; Plant
-            </h3>
-            <ul className="space-y-2.5 text-sm">
-              <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('services')}
-                  className="inline-flex items-start gap-2 text-left text-slate-400 hover:text-white"
-                >
-                  <Wrench className="mt-1 h-3.5 w-3.5 shrink-0 text-[#d4a64a]" />
-                  <span>Re-Lapping, Re-Tipping &amp; Re-Grinding</span>
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('machinery')}
-                  className="inline-flex items-start gap-2 text-left text-slate-400 hover:text-white"
-                >
-                  <Factory className="mt-1 h-3.5 w-3.5 shrink-0 text-[#d4a64a]" />
-                  <span>Machinery &amp; Quality Lab (Zoller / ANCA / Fanuc)</span>
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('sectors')}
-                  className="text-slate-400 hover:text-white"
-                >
-                  Sectors We Cover
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('about')}
-                  className="text-slate-400 hover:text-white"
-                >
-                  About Company &amp; Customers
-                </button>
-              </li>
-            </ul>
-          </div>
-
-          {/* Contact & Inquiries */}
-          <div>
-            <h3 className="mb-4 text-sm font-bold uppercase tracking-wider text-white">
-              Contact &amp; Inquiries
-            </h3>
-            <div className="space-y-3 rounded-xl border border-white/10 bg-white/5 p-4 text-sm">
-              <p className="text-xs font-medium uppercase tracking-wider text-[#d4a64a]">
-                Business Hours
+          ) : (
+            <div className="space-y-3">
+              <p className="text-xs text-slate-400 leading-relaxed">
+                {settings.quality_guarantee_text ||
+                  "All services and products provided are always sold as advertised, backed by technical support."}
               </p>
-              <p className="text-gray-300">{COMPANY_INFO.businessHours}</p>
-              {COMPANY_INFO.phone && (
-                <p className="text-xs text-gray-300">
-                  Phone:{' '}
-                  <a
-                    href={`tel:${COMPANY_INFO.phone.replace(/\s+/g, '')}`}
-                    className="text-white hover:underline"
-                  >
-                    {COMPANY_INFO.phone}
-                  </a>
-                </p>
-              )}
-              {COMPANY_INFO.email && (
-                <p className="text-xs text-gray-300">
-                  Email:{' '}
-                  <a
-                    href={`mailto:${COMPANY_INFO.email}`}
-                    className="text-white hover:underline"
-                  >
-                    {COMPANY_INFO.email}
-                  </a>
-                </p>
-              )}
-              {COMPANY_INFO.address && (
-                <p className="text-xs text-gray-400">{COMPANY_INFO.address}</p>
-              )}
               <button
                 type="button"
-                onClick={() => onOpenQuote()}
-                className="w-full rounded-lg bg-[#d4a64a] px-3 py-2 text-center text-xs font-bold text-slate-950 transition-colors hover:bg-[#be9036]"
+                onClick={() => onOpenQuickRfq("Product RFQ")}
+                className="inline-flex items-center px-3.5 py-2 bg-[#D4A64A] hover:bg-[#BE9036] text-[#1F2933] text-xs font-bold uppercase tracking-wider rounded-lg transition-colors"
               >
-                Send Tooling Inquiry
+                Submit Technical RFQ
               </button>
             </div>
-          </div>
+          )}
         </div>
       </div>
 
-      <div className="border-t border-white/10">
-        <div className="container-x flex flex-col items-center justify-between gap-2 py-5 pb-16 text-xs text-slate-400 sm:flex-row sm:pb-5 sm:pr-40">
-          <p>© {new Date().getFullYear()} {COMPANY_INFO.name}. All rights reserved.</p>
-          <p>ISO 9001:2015 Certified · 28,500 sq.ft RCC Plant · 23+ States Served</p>
+      <div className="bg-[#142640] border-t border-slate-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-400">
+          <span>
+            © {new Date().getFullYear()} {settings.company_name}. All rights reserved.
+          </span>
+          <span>
+            Plant Infrastructure: {settings.plant_investment_text || "20 Cr INR"} •{" "}
+            {settings.rcc_area_sqft || "28,500 sq.ft"} RCC
+          </span>
         </div>
       </div>
     </footer>
