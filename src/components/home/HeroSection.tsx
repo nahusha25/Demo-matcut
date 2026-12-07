@@ -93,8 +93,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     <section className="border-b border-[#d6cfc2] bg-[#f5f1e8] py-8">
       <div className="container-x grid items-center gap-8 lg:grid-cols-12">
         {/* Left: Text dynamically updates with the active image */}
-        <div className="space-y-4 lg:col-span-6">
-          <p className="text-xs font-bold uppercase tracking-wider text-[#1d3557]">
+        <div key={activeIdx} className="animate-fade-in space-y-4 lg:col-span-6">
+          <p className="border-l-4 border-[#d4a64a] pl-3 text-xs font-bold uppercase tracking-wider text-[#1d3557]">
             {COMPANY_INFO.name} · {current.eyebrow}
           </p>
           <h1 className="text-3xl font-bold text-[#1f2933] sm:text-4xl">
@@ -130,19 +130,20 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >
-          <div className="border border-[#d6cfc2] bg-white p-2">
+          <div className="overflow-hidden rounded-lg border border-[#d6cfc2] bg-[#faf8f2] shadow-sm">
             <div className="relative overflow-hidden bg-[#1f2933]">
               <img
+                key={current.src}
                 src={current.src}
                 alt={current.alt}
-                className="h-[290px] w-full object-cover object-center"
+                className="animate-fade-in h-[290px] w-full object-cover object-center"
               />
 
               {/* Prev / Next Click Controls */}
               <button
                 type="button"
                 onClick={prevSlide}
-                className="absolute left-2.5 top-1/2 -translate-y-1/2 rounded-full border border-white/30 bg-[#1d3557]/85 p-2 text-white shadow-md transition-colors hover:bg-[#142640]"
+                className="absolute left-2.5 top-1/2 -translate-y-1/2 rounded-md border border-white/25 bg-[#1d3557]/90 p-2 text-white shadow-md transition-colors hover:border-[#d4a64a] hover:bg-[#142640]"
                 aria-label="Previous plant image"
               >
                 <ChevronLeft className="h-5 w-5" />
@@ -150,20 +151,20 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <button
                 type="button"
                 onClick={nextSlide}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full border border-white/30 bg-[#1d3557]/85 p-2 text-white shadow-md transition-colors hover:bg-[#142640]"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md border border-white/25 bg-[#1d3557]/90 p-2 text-white shadow-md transition-colors hover:border-[#d4a64a] hover:bg-[#142640]"
                 aria-label="Next plant image"
               >
                 <ChevronRight className="h-5 w-5" />
               </button>
 
-              <span className="absolute right-3 top-3 rounded bg-[#1d3557]/90 px-2.5 py-1 text-[11px] font-bold text-white">
+              <span className="absolute right-3 top-3 rounded bg-[#1d3557]/90 px-2.5 py-1 text-[11px] font-bold text-[#d4a64a]">
                 {activeIdx + 1} / {HERO_SLIDES.length}
               </span>
             </div>
 
-            {/* Caption + Clickable Dots */}
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-2.5 px-1">
-              <p className="text-xs font-semibold text-[#1f2933]">
+            {/* Deep Navy Caption Footer + Brass Dots */}
+            <div className="flex flex-wrap items-center justify-between gap-2 bg-[#1d3557] px-4 py-3 text-white">
+              <p className="text-xs font-semibold text-white">
                 {current.caption}
               </p>
               <div className="flex items-center gap-1.5">
@@ -173,10 +174,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     type="button"
                     onClick={() => setActiveIdx(idx)}
                     aria-label={`Show ${s.caption}`}
-                    className={`h-2.5 rounded-full transition-all ${
+                    className={`h-2 rounded-full transition-all ${
                       idx === activeIdx
-                        ? 'w-6 bg-[#1d3557]'
-                        : 'w-2.5 bg-[#d6cfc2] hover:bg-[#1d3557]/60'
+                        ? 'w-6 bg-[#d4a64a]'
+                        : 'w-2 bg-white/35 hover:bg-white/70'
                     }`}
                   />
                 ))}
