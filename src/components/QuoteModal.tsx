@@ -110,7 +110,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
               Request a Technical Quote
             </h2>
             <p className="text-xs text-slate-300">
-              MAT-CUT SOLUTIONS · ISO 9001:2015 Certified Engineering
+              MATCUT SOLUTIONS · ISO 9001:2015 Certified Engineering
             </p>
           </div>
           <button

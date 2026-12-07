@@ -51,7 +51,7 @@ export const Header: React.FC<HeaderProps> = ({
           type="button"
           onClick={() => handleNavClick('home')}
           className="shrink-0 text-left focus:outline-none"
-          aria-label="MAT-CUT SOLUTIONS Home"
+          aria-label="MATCUT SOLUTIONS Home"
         >
           <MatcutLogo />
         </button>

@@ -24,7 +24,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
         {/* Header */}
         <div className="mb-8">
           <p className="text-xs font-bold uppercase tracking-wider text-[#6b4423]">
-            MAT-CUT SOLUTIONS Catalogue
+            MATCUT SOLUTIONS Catalogue
           </p>
           <h1 className="mt-1 text-3xl font-extrabold text-slate-900 sm:text-4xl">
             Our Products

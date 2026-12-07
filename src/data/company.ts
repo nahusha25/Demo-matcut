@@ -21,14 +21,14 @@ export interface TestimonialItem {
 }
 
 export const COMPANY_INFO = {
-  name: 'MAT-CUT SOLUTIONS',
+  name: 'MATCUT SOLUTIONS',
   formerName: 'SV Tools',
   foundedYear: 2006,
   rebrandedYear: 2021,
   certification: 'ISO 9001:2015',
   tagline: 'Precision Cutting Tools, Gauges, Fixtures & Automation Solutions',
   description:
-    'Founded in 2006 as SV Tools and rebranded to MAT-CUT SOLUTIONS in 2021, we serve Automotive, Mold & Die, Defence, Medical, Small Part Machining, and Aerospace industries with ISO 9001:2015 certified quality cutting tools, gauges, fixtures, and technical support.',
+    'Founded in 2006 as SV Tools and rebranded to MATCUT SOLUTIONS in 2021, we serve Automotive, Mold & Die, Defence, Medical, Small Part Machining, and Aerospace industries with ISO 9001:2015 certified quality cutting tools, gauges, fixtures, and technical support.',
   plantInvestment: '₹20 Cr',
   constructionArea: '1,750 sq. mtr',
   rccArea: '28,500 sq. ft',
@@ -44,7 +44,7 @@ export const COMPANY_INFO = {
 };
 
 export const COMPANY_STATS: StatItem[] = [
-  { label: 'Year Founded', value: '2006', sublabel: 'Rebranded MAT-CUT in 2021' },
+  { label: 'Year Founded', value: '2006', sublabel: 'Rebranded MATCUT in 2021' },
   { label: 'Monthly Revenue', value: '50–80 Lakh', sublabel: 'Consistent industrial scale' },
   { label: 'Product Portfolio', value: '~1,000', sublabel: 'Standard & custom tooling' },
   { label: 'Customer Base', value: '~2,600', sublabel: 'Across India & OEMs' },
@@ -83,7 +83,7 @@ export const CUSTOMER_TESTIMONIALS: TestimonialItem[] = [
   {
     id: 'test-1',
     quote:
-      'MAT-CUT SOLUTIONS consistently delivers tight-tolerance PCD reamers and solid carbide drills that hold bore accuracy across high-volume shifts. Their Zoller inspection reports give our quality team complete confidence.',
+      'MATCUT SOLUTIONS consistently delivers tight-tolerance PCD reamers and solid carbide drills that hold bore accuracy across high-volume shifts. Their Zoller inspection reports give our quality team complete confidence.',
     author: 'Senior Tooling Engineer',
     role: 'Production & Tooling',
     company: 'Tier-1 Automotive Powertrain Plant',
@@ -103,7 +103,7 @@ export const CUSTOMER_TESTIMONIALS: TestimonialItem[] = [
   {
     id: 'test-3',
     quote:
-      'For complex aerospace and electronics housings, MAT-CUT custom-engineered our step drills, special gauges, and fixtures on schedule. Their technical team supports us right from trial to steady-state production.',
+      'For complex aerospace and electronics housings, MATCUT custom-engineered our step drills, special gauges, and fixtures on schedule. Their technical team supports us right from trial to steady-state production.',
     author: 'Quality & Process Lead',
     role: 'NPD & Supplier Quality',
     company: 'Precision Electronics & Aerospace Partner',

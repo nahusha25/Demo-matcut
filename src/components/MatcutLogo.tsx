@@ -51,7 +51,7 @@ export const MatcutLogo: React.FC<MatcutLogoProps> = ({
               dark ? 'text-white' : 'text-[#6b4423]'
             }`}
           >
-            MAT-CUT
+            MATCUT
           </span>
           <span
             className={`text-[10px] font-semibold tracking-[0.22em] uppercase ${

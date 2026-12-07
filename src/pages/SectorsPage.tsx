@@ -18,7 +18,7 @@ export const SectorsPage: React.FC<SectorsPageProps> = ({ onOpenQuote }) => {
             Sectors Which We Cover
           </h1>
           <p className="mt-2 max-w-3xl text-sm text-slate-600 sm:text-base">
-            Whether your business spans Automotive, Mold &amp; Die, Defence, Medical, Small Part Machining, Energy, Jewellery, Agriculture, or Aerospace—as long as quality Cutting Tools, Gauges, Fixtures, and Automation are required, MAT-CUT SOLUTIONS is ready to serve you.
+            Whether your business spans Automotive, Mold &amp; Die, Defence, Medical, Small Part Machining, Energy, Jewellery, Agriculture, or Aerospace—as long as quality Cutting Tools, Gauges, Fixtures, and Automation are required, MATCUT SOLUTIONS is ready to serve you.
           </p>
         </div>
 
