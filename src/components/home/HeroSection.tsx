@@ -48,10 +48,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         <div className="lg:col-span-6">
           <div className="border border-[#d8ccb8] bg-white p-2">
             <img
-              src="/images/hero-tools.jpg"
-              alt="MATCUT SOLUTIONS Cutting Tools"
-              className="max-h-[320px] w-full object-cover object-center"
+              src="/images/pdf/img_54_656x437.jpg"
+              alt="MATCUT SOLUTIONS CNC Manufacturing Floor"
+              className="max-h-[340px] w-full object-cover object-center"
             />
+            <p className="pt-2 text-center text-xs font-medium text-[#574b3e]">
+              MATCUT CNC Manufacturing Floor · 5-Axis VMC, ANCA &amp; FANUC Robocut Bays
+            </p>
           </div>
         </div>
       </div>
