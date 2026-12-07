@@ -12,7 +12,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   onOpenQuote,
 }) => {
   return (
-    <section className="border-b border-[#d8ccb8] bg-[#f4ede0] py-12">
+    <section className="border-b border-[#d8ccb8] bg-[#f4ede0] py-8">
       <div className="container-x grid items-center gap-8 lg:grid-cols-12">
         <div className="space-y-4 lg:col-span-6">
           <p className="text-xs font-bold uppercase tracking-wider text-[#6b4423]">
@@ -50,7 +50,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <img
               src="/images/pdf/img_54_656x437.jpg"
               alt="MATCUT SOLUTIONS CNC Manufacturing Floor"
-              className="max-h-[340px] w-full object-cover object-center"
+              className="max-h-[290px] w-full object-cover object-center"
             />
             <p className="pt-2 text-center text-xs font-medium text-[#574b3e]">
               MATCUT CNC Manufacturing Floor · 5-Axis VMC, ANCA &amp; FANUC Robocut Bays
