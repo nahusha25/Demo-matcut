@@ -4,9 +4,9 @@ import { CustomerLogoBadge } from '../CustomerLogoBadge';
 
 export const CustomerMarquee: React.FC = () => {
   return (
-    <section className="border-b border-[#b8bec5] bg-[#eceef1] py-10">
+    <section className="border-b border-[#d8ccb8] bg-[#faf6ee] py-10">
       <div className="container-x">
-        <h2 className="mb-6 text-center text-lg font-bold uppercase tracking-wider text-[#1e2126]">
+        <h2 className="mb-6 text-center text-lg font-bold uppercase tracking-wider text-[#2b241d]">
           Major Customers
         </h2>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">

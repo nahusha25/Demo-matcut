@@ -104,7 +104,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
       }}
     >
       <div className="relative w-full max-w-lg overflow-hidden rounded-2xl bg-white shadow-2xl">
-        <div className="flex items-center justify-between border-b border-slate-200 bg-[#2a2d32] px-6 py-4 text-white">
+        <div className="flex items-center justify-between border-b border-slate-200 bg-[#3b3229] px-6 py-4 text-white">
           <div>
             <h2 id="quote-modal-title" className="text-lg font-bold">
               Request a Technical Quote
@@ -137,7 +137,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="mt-6 rounded-lg bg-[#1c4e80] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#153b61]"
+              className="mt-6 rounded-lg bg-[#6b4423] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#523319]"
             >
               Done
             </button>
@@ -179,7 +179,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Full name"
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#1c4e80] focus:outline-none"
+                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#6b4423] focus:outline-none"
                 />
               </div>
               <div>
@@ -193,7 +193,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                   value={company}
                   onChange={(e) => setCompany(e.target.value)}
                   placeholder="Company or plant name"
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#1c4e80] focus:outline-none"
+                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#6b4423] focus:outline-none"
                 />
               </div>
             </div>
@@ -209,7 +209,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                 value={emailOrPhone}
                 onChange={(e) => setEmailOrPhone(e.target.value)}
                 placeholder="name@company.com or 98XXXXXXXX"
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#1c4e80] focus:outline-none"
+                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#6b4423] focus:outline-none"
               />
             </div>
 
@@ -220,7 +220,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#1c4e80] focus:outline-none"
+                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#6b4423] focus:outline-none"
               >
                 {PRODUCT_CATEGORIES.map((c) => (
                   <option key={c.id} value={c.name}>
@@ -247,7 +247,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Share diameter range, material, tolerance, or reconditioning quantity..."
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#1c4e80] focus:outline-none"
+                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#6b4423] focus:outline-none"
               />
             </div>
 
@@ -263,7 +263,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#1c4e80] px-5 py-2 text-sm font-semibold text-white hover:bg-[#153b61] disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#6b4423] px-5 py-2 text-sm font-semibold text-white hover:bg-[#523319] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
                 <span>

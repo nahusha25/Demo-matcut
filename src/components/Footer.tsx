@@ -62,7 +62,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote }) => {
                   onClick={() => onNavigate('services')}
                   className="inline-flex items-center gap-2 text-slate-400 hover:text-white"
                 >
-                  <Wrench className="h-3.5 w-3.5 text-[#f4cb63]" />
+                  <Wrench className="h-3.5 w-3.5 text-[#d4a64a]" />
                   Re-Lapping, Re-Tipping &amp; Re-Grinding
                 </button>
               </li>
@@ -72,7 +72,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote }) => {
                   onClick={() => onNavigate('machinery')}
                   className="inline-flex items-center gap-2 text-slate-400 hover:text-white"
                 >
-                  <Factory className="h-3.5 w-3.5 text-[#f4cb63]" />
+                  <Factory className="h-3.5 w-3.5 text-[#d4a64a]" />
                   Machinery &amp; Quality Lab (Zoller / ANCA / Fanuc)
                 </button>
               </li>
@@ -103,7 +103,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote }) => {
               Contact &amp; Inquiries
             </h3>
             <div className="space-y-3 rounded-xl border border-white/10 bg-white/5 p-4 text-sm">
-              <p className="text-xs font-medium uppercase tracking-wider text-[#f4cb63]">
+              <p className="text-xs font-medium uppercase tracking-wider text-[#d4a64a]">
                 Business Hours
               </p>
               <p className="text-gray-300">{COMPANY_INFO.businessHours}</p>
@@ -135,7 +135,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote }) => {
               <button
                 type="button"
                 onClick={() => onOpenQuote()}
-                className="w-full rounded-lg bg-[#f4cb63] px-3 py-2 text-center text-xs font-bold text-slate-950 transition-colors hover:bg-[#e5b53c]"
+                className="w-full rounded-lg bg-[#d4a64a] px-3 py-2 text-center text-xs font-bold text-slate-950 transition-colors hover:bg-[#be9036]"
               >
                 Send Tooling Inquiry
               </button>

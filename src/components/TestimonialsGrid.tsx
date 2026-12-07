@@ -12,9 +12,9 @@ export const TestimonialsGrid: React.FC<TestimonialsGridProps> = () => {
   }
 
   return (
-    <section className="border-b border-[#b8bec5] bg-[#eceef1] py-12">
+    <section className="border-b border-[#d8ccb8] bg-[#faf6ee] py-12">
       <div className="container-x">
-        <h2 className="mb-6 text-2xl font-bold text-[#1e2126]">
+        <h2 className="mb-6 text-2xl font-bold text-[#2b241d]">
           Customer Testimonials
         </h2>
 
@@ -22,12 +22,12 @@ export const TestimonialsGrid: React.FC<TestimonialsGridProps> = () => {
           {CUSTOMER_TESTIMONIALS.map((t) => (
             <div
               key={t.id}
-              className="border border-[#b8bec5] bg-[#dfe3e8] p-5"
+              className="border border-[#d8ccb8] bg-[#f4ede0] p-5"
             >
-              <p className="text-sm text-[#2a2d32]">"{t.quote}"</p>
-              <div className="mt-4 border-t border-[#c9ced4] pt-3 text-xs">
-                <p className="font-bold text-[#1e2126]">{t.author}</p>
-                <p className="text-[#4a4e54]">
+              <p className="text-sm text-[#3b3229]">"{t.quote}"</p>
+              <div className="mt-4 border-t border-[#e2d8c5] pt-3 text-xs">
+                <p className="font-bold text-[#2b241d]">{t.author}</p>
+                <p className="text-[#6e6051]">
                   {t.role} · {t.company} ({t.productUsed})
                 </p>
               </div>

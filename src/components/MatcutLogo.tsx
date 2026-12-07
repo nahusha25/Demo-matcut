@@ -23,7 +23,7 @@ export const MatcutLogo: React.FC<MatcutLogoProps> = ({
         {/* Outer M frame */}
         <path
           d="M10 54V12L32 34L54 12V54"
-          stroke={dark ? '#f4cb63' : '#1c4e80'}
+          stroke={dark ? '#d4a64a' : '#6b4423'}
           strokeWidth="5"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -39,7 +39,7 @@ export const MatcutLogo: React.FC<MatcutLogoProps> = ({
         {/* Center vertical stem */}
         <path
           d="M32 34V54M22 40H42"
-          stroke={dark ? '#ffffff' : '#1c4e80'}
+          stroke={dark ? '#ffffff' : '#6b4423'}
           strokeWidth="4.5"
           strokeLinecap="round"
         />
@@ -48,14 +48,14 @@ export const MatcutLogo: React.FC<MatcutLogoProps> = ({
         <div className="flex flex-col leading-none">
           <span
             className={`text-lg font-extrabold tracking-tight sm:text-xl ${
-              dark ? 'text-white' : 'text-[#1c4e80]'
+              dark ? 'text-white' : 'text-[#6b4423]'
             }`}
           >
             MAT-CUT
           </span>
           <span
             className={`text-[10px] font-semibold tracking-[0.22em] uppercase ${
-              dark ? 'text-[#f4cb63]' : 'text-[#4b5563]'
+              dark ? 'text-[#d4a64a]' : 'text-[#4b5563]'
             }`}
           >
             SOLUTIONS

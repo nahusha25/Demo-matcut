@@ -33,7 +33,7 @@ export const CustomerLogoBadge: React.FC<CustomerLogoBadgeProps> = ({
             </span>
           )}
         </div>
-        <p className="mt-2.5 truncate text-xs font-semibold text-[#3b3f45]">
+        <p className="mt-2.5 truncate text-xs font-semibold text-[#574b3e]">
           {sector}
         </p>
       </div>

@@ -20,7 +20,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenQuote }) => {
         {/* About Company (Page 2) */}
         <section className="grid items-start gap-8 lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full bg-[#eef4fa] px-3 py-1 text-xs font-bold text-[#1c4e80]">
+            <div className="inline-flex items-center gap-2 rounded-full bg-[#f4ede0] px-3 py-1 text-xs font-bold text-[#6b4423]">
               <ShieldCheck className="h-4 w-4" />
               {COMPANY_INFO.certification} Certified Company
             </div>
@@ -39,19 +39,19 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenQuote }) => {
 
             <ul className="space-y-2.5 pt-2 text-sm text-slate-700">
               <li className="flex items-start gap-2.5">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#1c4e80]" />
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#6b4423]" />
                 <span>
                   All-new machines installed across every department: PCD, Carbide &amp; Tool Holder, Gauges, and Fixture Sections.
                 </span>
               </li>
               <li className="flex items-start gap-2.5">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#1c4e80]" />
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#6b4423]" />
                 <span>
                   Nearly <strong>₹20 Cr</strong> invested in plant installation, building infrastructure, and precision CNC machinery.
                 </span>
               </li>
               <li className="flex items-start gap-2.5">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#1c4e80]" />
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#6b4423]" />
                 <span>
                   Construction area of <strong>1,750 sq.mtr</strong> and RCC construction area of <strong>28,500 sq.ft</strong>.
                 </span>
@@ -63,11 +63,11 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenQuote }) => {
             {INFRASTRUCTURE_HIGHLIGHTS.map((h) => (
               <div
                 key={h.label}
-                className="rounded-2xl border border-[#b8bec5] bg-[#eceef1] p-5 shadow-xs"
+                className="rounded-2xl border border-[#d8ccb8] bg-[#faf6ee] p-5 shadow-xs"
               >
-                <Building2 className="mb-2 h-5 w-5 text-[#1c4e80]" />
+                <Building2 className="mb-2 h-5 w-5 text-[#6b4423]" />
                 <p className="text-2xl font-extrabold text-slate-900">{h.value}</p>
-                <p className="text-xs font-bold text-[#1c4e80]">{h.label}</p>
+                <p className="text-xs font-bold text-[#6b4423]">{h.label}</p>
                 {h.sublabel && (
                   <p className="mt-1 text-xs text-slate-500">{h.sublabel}</p>
                 )}
@@ -77,7 +77,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenQuote }) => {
         </section>
 
         {/* Company Overview Stats (Page 3) */}
-        <section className="rounded-2xl bg-[#2a2d32] p-8 text-white">
+        <section className="rounded-2xl bg-[#3b3229] p-8 text-white">
           <h2 className="mb-6 text-2xl font-extrabold">Company Overview</h2>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {COMPANY_STATS.map((s) => (
@@ -88,7 +88,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenQuote }) => {
                 <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
                   {s.label}
                 </p>
-                <p className="mt-1.5 text-2xl font-extrabold text-[#f4cb63]">
+                <p className="mt-1.5 text-2xl font-extrabold text-[#d4a64a]">
                   {s.value}
                 </p>
                 {s.sublabel && (
@@ -102,7 +102,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenQuote }) => {
         {/* Major Customers (Page 4) */}
         <section>
           <div className="mb-6">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#1c4e80]">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#6b4423]">
               Long-Standing Partnerships
             </p>
             <h2 className="mt-1 text-2xl font-extrabold text-slate-900">
