@@ -12,14 +12,14 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
   onOpenQuote,
 }) => {
   return (
-    <section className="border-b border-[#d8ccb8] bg-[#f4ede0] py-12">
+    <section className="border-b border-[#d6cfc2] bg-[#f5f1e8] py-12">
       <div className="container-x">
         <div className="mb-6 flex items-center justify-between">
-          <h2 className="text-2xl font-bold text-[#2b241d]">Our Services</h2>
+          <h2 className="text-2xl font-bold text-[#1f2933]">Our Services</h2>
           <button
             type="button"
             onClick={() => onNavigate('services')}
-            className="text-sm font-semibold text-[#6b4423] underline"
+            className="text-sm font-semibold text-[#1d3557] underline"
           >
             Service Details
           </button>
@@ -29,11 +29,11 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
           {SERVICES_LIST.map((srv) => (
             <div
               key={srv.id}
-              className="flex flex-col justify-between border border-[#d8ccb8] bg-[#faf6ee] p-4"
+              className="flex flex-col justify-between border border-[#d6cfc2] bg-[#faf8f2] p-4"
             >
               <div>
                 {srv.image && (
-                  <div className="mb-3 flex h-36 items-center justify-center border border-[#e2d8c5] bg-white p-2">
+                  <div className="mb-3 flex h-36 items-center justify-center border border-[#e2ddd2] bg-white p-2">
                     <img
                       src={srv.image}
                       alt={srv.name}
@@ -42,13 +42,13 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({
                     />
                   </div>
                 )}
-                <h3 className="text-base font-bold text-[#2b241d]">{srv.name}</h3>
-                <p className="mt-1 text-xs text-[#574b3e]">{srv.description}</p>
+                <h3 className="text-base font-bold text-[#1f2933]">{srv.name}</h3>
+                <p className="mt-1 text-xs text-[#4a5568]">{srv.description}</p>
               </div>
               <button
                 type="button"
                 onClick={() => onOpenQuote(`${srv.name} Service`)}
-                className="mt-4 w-fit rounded border border-[#6b4423] bg-white px-3 py-1.5 text-xs font-semibold text-[#6b4423] hover:bg-[#6b4423] hover:text-white"
+                className="mt-4 w-fit rounded border border-[#1d3557] bg-white px-3 py-1.5 text-xs font-semibold text-[#1d3557] hover:bg-[#1d3557] hover:text-white"
               >
                 Inquire for {srv.name}
               </button>

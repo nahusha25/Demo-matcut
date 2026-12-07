@@ -11,7 +11,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenQuote }) => {
     <div className="py-10 lg:py-14">
       <div className="container-x">
         <div className="mb-10">
-          <p className="text-xs font-bold uppercase tracking-wider text-[#6b4423]">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#1d3557]">
             Tool Reconditioning &amp; Technical Support
           </p>
           <h1 className="mt-1 text-3xl font-extrabold text-slate-900 sm:text-4xl">
@@ -26,7 +26,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenQuote }) => {
           {SERVICES_LIST.map((srv, idx) => (
             <div
               key={srv.id}
-              className="grid items-center gap-8 overflow-hidden rounded-2xl border border-[#d8ccb8] bg-[#faf6ee] p-6 shadow-xs lg:grid-cols-12 lg:p-8"
+              className="grid items-center gap-8 overflow-hidden rounded-2xl border border-[#d6cfc2] bg-[#faf8f2] p-6 shadow-xs lg:grid-cols-12 lg:p-8"
             >
               {srv.image && (
                 <div
@@ -43,7 +43,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenQuote }) => {
               )}
 
               <div className={`space-y-4 ${srv.image ? 'lg:col-span-7' : 'lg:col-span-12'}`}>
-                <div className="inline-flex items-center gap-2 rounded-md bg-[#f4ede0] px-2.5 py-1 text-xs font-bold text-[#6b4423]">
+                <div className="inline-flex items-center gap-2 rounded-md bg-[#f5f1e8] px-2.5 py-1 text-xs font-bold text-[#1d3557]">
                   <Wrench className="h-3.5 w-3.5" />
                   {srv.tagline}
                 </div>
@@ -60,7 +60,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenQuote }) => {
                     <ol className="space-y-1.5 text-xs text-slate-700">
                       {srv.processSteps.map((step, i) => (
                         <li key={i} className="flex items-start gap-2">
-                          <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#6b4423] text-[10px] font-bold text-white">
+                          <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#1d3557] text-[10px] font-bold text-white">
                             {i + 1}
                           </span>
                           <span>{step}</span>
@@ -88,7 +88,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenQuote }) => {
                   <button
                     type="button"
                     onClick={() => onOpenQuote(`${srv.name} Service`)}
-                    className="rounded-xl bg-[#6b4423] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#523319]"
+                    className="rounded-xl bg-[#1d3557] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#142640]"
                   >
                     Request {srv.name} Quote
                   </button>
@@ -99,9 +99,9 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenQuote }) => {
         </div>
 
         {/* ISO Guarantee Box */}
-        <div className="mt-10 flex flex-col items-start gap-4 rounded-2xl border border-[#c4d7eb] bg-[#f4ede0]/70 p-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col items-start gap-4 rounded-2xl border border-[#c4d7eb] bg-[#f5f1e8]/70 p-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-3">
-            <ShieldCheck className="mt-0.5 h-6 w-6 shrink-0 text-[#6b4423]" />
+            <ShieldCheck className="mt-0.5 h-6 w-6 shrink-0 text-[#1d3557]" />
             <div>
               <h3 className="text-base font-bold text-slate-900">
                 ISO 9001:2015 Certified Quality Assurance
@@ -114,7 +114,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenQuote }) => {
           <button
             type="button"
             onClick={() => onOpenQuote('Tool Reconditioning Program')}
-            className="shrink-0 rounded-lg bg-slate-900 px-4 py-2 text-xs font-bold text-white hover:bg-[#6b4423]"
+            className="shrink-0 rounded-lg bg-slate-900 px-4 py-2 text-xs font-bold text-white hover:bg-[#1d3557]"
           >
             Start Reconditioning Trial
           </button>

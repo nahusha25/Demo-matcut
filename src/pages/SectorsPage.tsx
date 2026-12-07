@@ -11,7 +11,7 @@ export const SectorsPage: React.FC<SectorsPageProps> = ({ onOpenQuote }) => {
     <div className="py-10 lg:py-14">
       <div className="container-x">
         <div className="mb-10">
-          <p className="text-xs font-bold uppercase tracking-wider text-[#6b4423]">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#1d3557]">
             Industry Applications
           </p>
           <h1 className="mt-1 text-3xl font-extrabold text-slate-900 sm:text-4xl">
@@ -26,10 +26,10 @@ export const SectorsPage: React.FC<SectorsPageProps> = ({ onOpenQuote }) => {
           {SECTORS_LIST.map((sec) => (
             <div
               key={sec.id}
-              className="flex flex-col justify-between rounded-2xl border border-[#d8ccb8] bg-[#faf6ee] p-6 shadow-xs transition-all hover:-translate-y-0.5 hover:border-[#9ab9db] hover:shadow-md"
+              className="flex flex-col justify-between rounded-2xl border border-[#d6cfc2] bg-[#faf8f2] p-6 shadow-xs transition-all hover:-translate-y-0.5 hover:border-[#9ab9db] hover:shadow-md"
             >
               <div>
-                <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#f4ede0] text-[#6b4423]">
+                <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#f5f1e8] text-[#1d3557]">
                   <Factory className="h-5 w-5" />
                 </div>
                 <h2 className="text-lg font-extrabold text-slate-900">{sec.name}</h2>
@@ -49,7 +49,7 @@ export const SectorsPage: React.FC<SectorsPageProps> = ({ onOpenQuote }) => {
               <button
                 type="button"
                 onClick={() => onOpenQuote(`${sec.name} Tooling`)}
-                className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-[#6b4423] hover:text-[#523319]"
+                className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-[#1d3557] hover:text-[#142640]"
               >
                 Request {sec.name} Consultation
                 <ArrowRight className="h-3.5 w-3.5" />

@@ -91,7 +91,7 @@ export function App() {
   }, []);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#f4ede0] text-[#2b241d]">
+    <div className="flex min-h-screen flex-col bg-[#f5f1e8] text-[#1f2933]">
       <Header
         currentPage={currentPage}
         onNavigate={handleNavigate}

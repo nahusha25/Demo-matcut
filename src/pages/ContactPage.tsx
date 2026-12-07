@@ -58,33 +58,33 @@ export const ContactPage: React.FC = () => {
     <div className="py-10 lg:py-14">
       <div className="container-x">
         <div className="mb-10">
-          <p className="text-xs font-bold uppercase tracking-wider text-[#6b4423]">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#1d3557]">
             Get in Touch
           </p>
-          <h1 className="mt-1 text-3xl font-extrabold text-[#2b241d] sm:text-4xl">
+          <h1 className="mt-1 text-3xl font-extrabold text-[#1f2933] sm:text-4xl">
             Contact {COMPANY_INFO.name}
           </h1>
-          <p className="mt-2 max-w-2xl text-sm text-[#574b3e] sm:text-base">
+          <p className="mt-2 max-w-2xl text-sm text-[#4a5568] sm:text-base">
             Send us your tooling requirements, re-tipping / re-grinding inquiries, or custom gauge and fixture specifications.
           </p>
         </div>
 
         <div className="grid gap-8 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-5">
-            <div className="rounded-xl border border-[#d8ccb8] bg-[#faf6ee] p-6">
-              <h2 className="text-lg font-bold text-[#2b241d]">
+            <div className="rounded-xl border border-[#d6cfc2] bg-[#faf8f2] p-6">
+              <h2 className="text-lg font-bold text-[#1f2933]">
                 Engineering Desk
               </h2>
-              <p className="mt-1 text-xs text-[#6e6051]">
+              <p className="mt-1 text-xs text-[#64748b]">
                 {COMPANY_INFO.certification} Certified Manufacturing · 28,500 sq.ft RCC Facility
               </p>
 
-              <div className="mt-6 space-y-4 text-sm text-[#3b3229]">
+              <div className="mt-6 space-y-4 text-sm text-[#2d3748]">
                 <div className="flex items-start gap-3">
-                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#6b4423]" />
+                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#1d3557]" />
                   <div>
-                    <p className="font-semibold text-[#2b241d]">Business Hours</p>
-                    <p className="text-xs text-[#6e6051]">
+                    <p className="font-semibold text-[#1f2933]">Business Hours</p>
+                    <p className="text-xs text-[#64748b]">
                       {COMPANY_INFO.businessHours}
                     </p>
                   </div>
@@ -92,12 +92,12 @@ export const ContactPage: React.FC = () => {
 
                 {COMPANY_INFO.phone && (
                   <div className="flex items-start gap-3">
-                    <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#6b4423]" />
+                    <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#1d3557]" />
                     <div>
-                      <p className="font-semibold text-[#2b241d]">Phone</p>
+                      <p className="font-semibold text-[#1f2933]">Phone</p>
                       <a
                         href={`tel:${COMPANY_INFO.phone.replace(/\s+/g, '')}`}
-                        className="text-xs text-[#6b4423] hover:underline"
+                        className="text-xs text-[#1d3557] hover:underline"
                       >
                         {COMPANY_INFO.phone}
                       </a>
@@ -107,12 +107,12 @@ export const ContactPage: React.FC = () => {
 
                 {COMPANY_INFO.email && (
                   <div className="flex items-start gap-3">
-                    <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#6b4423]" />
+                    <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#1d3557]" />
                     <div>
-                      <p className="font-semibold text-[#2b241d]">Email</p>
+                      <p className="font-semibold text-[#1f2933]">Email</p>
                       <a
                         href={`mailto:${COMPANY_INFO.email}`}
-                        className="text-xs text-[#6b4423] hover:underline"
+                        className="text-xs text-[#1d3557] hover:underline"
                       >
                         {COMPANY_INFO.email}
                       </a>
@@ -122,18 +122,18 @@ export const ContactPage: React.FC = () => {
 
                 {COMPANY_INFO.address && (
                   <div className="flex items-start gap-3">
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#6b4423]" />
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#1d3557]" />
                     <div>
-                      <p className="font-semibold text-[#2b241d]">Plant Address</p>
-                      <p className="text-xs text-[#6e6051]">{COMPANY_INFO.address}</p>
+                      <p className="font-semibold text-[#1f2933]">Plant Address</p>
+                      <p className="text-xs text-[#64748b]">{COMPANY_INFO.address}</p>
                     </div>
                   </div>
                 )}
 
                 {!hasDirectContact && (
-                  <div className="flex items-start gap-3 border-t border-[#e2d8c5] pt-4">
-                    <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#6b4423]" />
-                    <p className="text-xs text-[#574b3e]">
+                  <div className="flex items-start gap-3 border-t border-[#e2ddd2] pt-4">
+                    <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#1d3557]" />
+                    <p className="text-xs text-[#4a5568]">
                       Use the inquiry form to reach our application engineering team for tooling quotes, custom gauges, or reconditioning schedules.
                     </p>
                   </div>
@@ -142,16 +142,16 @@ export const ContactPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#d8ccb8] bg-[#faf6ee] p-6 sm:p-8 lg:col-span-7">
+          <div className="rounded-xl border border-[#d6cfc2] bg-[#faf8f2] p-6 sm:p-8 lg:col-span-7">
             {sent ? (
               <div className="py-10 text-center">
                 <CheckCircle2 className="mx-auto mb-3 h-12 w-12 text-emerald-600" />
-                <h2 className="text-xl font-bold text-[#2b241d]">
+                <h2 className="text-xl font-bold text-[#1f2933]">
                   Inquiry Submitted
                 </h2>
-                <p className="mt-2 text-sm text-[#574b3e]">
+                <p className="mt-2 text-sm text-[#4a5568]">
                   Thank you{name ? `, ${name}` : ''}. Your inquiry regarding{' '}
-                  <span className="font-semibold text-[#2b241d]">{interest}</span>{' '}
+                  <span className="font-semibold text-[#1f2933]">{interest}</span>{' '}
                   has been recorded.
                 </p>
                 <button
@@ -164,14 +164,14 @@ export const ContactPage: React.FC = () => {
                     setMessage('');
                     setErrorMsg(null);
                   }}
-                  className="mt-6 rounded-lg bg-[#6b4423] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#523319]"
+                  className="mt-6 rounded-lg bg-[#1d3557] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#142640]"
                 >
                   Send Another Inquiry
                 </button>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-                <h2 className="text-lg font-bold text-[#2b241d]">
+                <h2 className="text-lg font-bold text-[#1f2933]">
                   Send a Tooling or Service Inquiry
                 </h2>
 
@@ -198,7 +198,7 @@ export const ContactPage: React.FC = () => {
 
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="mb-1 block text-xs font-semibold text-[#2b241d]">
+                    <label className="mb-1 block text-xs font-semibold text-[#1f2933]">
                       Full Name *
                     </label>
                     <input
@@ -208,11 +208,11 @@ export const ContactPage: React.FC = () => {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Your full name"
-                      className="w-full rounded-lg border border-[#d8ccb8] bg-white px-3 py-2.5 text-sm focus:border-[#6b4423] focus:outline-none"
+                      className="w-full rounded-lg border border-[#d6cfc2] bg-white px-3 py-2.5 text-sm focus:border-[#1d3557] focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-xs font-semibold text-[#2b241d]">
+                    <label className="mb-1 block text-xs font-semibold text-[#1f2933]">
                       Company / Plant Name *
                     </label>
                     <input
@@ -222,14 +222,14 @@ export const ContactPage: React.FC = () => {
                       value={company}
                       onChange={(e) => setCompany(e.target.value)}
                       placeholder="Company or plant name"
-                      className="w-full rounded-lg border border-[#d8ccb8] bg-white px-3 py-2.5 text-sm focus:border-[#6b4423] focus:outline-none"
+                      className="w-full rounded-lg border border-[#d6cfc2] bg-white px-3 py-2.5 text-sm focus:border-[#1d3557] focus:outline-none"
                     />
                   </div>
                 </div>
 
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="mb-1 block text-xs font-semibold text-[#2b241d]">
+                    <label className="mb-1 block text-xs font-semibold text-[#1f2933]">
                       Email or 10-Digit Mobile *
                     </label>
                     <input
@@ -239,17 +239,17 @@ export const ContactPage: React.FC = () => {
                       value={contact}
                       onChange={(e) => setContact(e.target.value)}
                       placeholder="name@company.com or 98XXXXXXXX"
-                      className="w-full rounded-lg border border-[#d8ccb8] bg-white px-3 py-2.5 text-sm focus:border-[#6b4423] focus:outline-none"
+                      className="w-full rounded-lg border border-[#d6cfc2] bg-white px-3 py-2.5 text-sm focus:border-[#1d3557] focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-xs font-semibold text-[#2b241d]">
+                    <label className="mb-1 block text-xs font-semibold text-[#1f2933]">
                       Category / Service
                     </label>
                     <select
                       value={interest}
                       onChange={(e) => setInterest(e.target.value)}
-                      className="w-full rounded-lg border border-[#d8ccb8] bg-white px-3 py-2.5 text-sm focus:border-[#6b4423] focus:outline-none"
+                      className="w-full rounded-lg border border-[#d6cfc2] bg-white px-3 py-2.5 text-sm focus:border-[#1d3557] focus:outline-none"
                     >
                       {PRODUCT_CATEGORIES.map((c) => (
                         <option key={c.id} value={c.name}>
@@ -264,7 +264,7 @@ export const ContactPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-[#2b241d]">
+                  <label className="mb-1 block text-xs font-semibold text-[#1f2933]">
                     Requirements / Drawing Notes *
                   </label>
                   <textarea
@@ -274,14 +274,14 @@ export const ContactPage: React.FC = () => {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Describe tool type, diameter range, material, or quantity..."
-                    className="w-full rounded-lg border border-[#d8ccb8] bg-white px-3 py-2.5 text-sm focus:border-[#6b4423] focus:outline-none"
+                    className="w-full rounded-lg border border-[#d6cfc2] bg-white px-3 py-2.5 text-sm focus:border-[#1d3557] focus:outline-none"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#6b4423] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#523319] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#1d3557] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#142640] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
                   <span>

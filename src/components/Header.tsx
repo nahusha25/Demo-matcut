@@ -41,8 +41,8 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   return (
-    <header className="border-b border-[#d8ccb8] bg-[#faf6ee]">
-      <div className="bg-[#6b4423] py-1.5 text-center text-xs text-white">
+    <header className="border-b border-[#d6cfc2] bg-[#faf8f2]">
+      <div className="bg-[#1d3557] py-1.5 text-center text-xs text-white">
         {COMPANY_INFO.certification} Certified · {COMPANY_INFO.name} (Est. {COMPANY_INFO.foundedYear})
       </div>
 
@@ -66,8 +66,8 @@ export const Header: React.FC<HeaderProps> = ({
                 onClick={() => handleNavClick(item.id)}
                 className={`whitespace-nowrap rounded px-3 py-1.5 text-sm font-medium ${
                   active
-                    ? 'bg-[#6b4423] text-white'
-                    : 'text-[#3b3229] hover:bg-[#f4ede0]'
+                    ? 'bg-[#1d3557] text-white'
+                    : 'text-[#2d3748] hover:bg-[#f5f1e8]'
                 }`}
               >
                 {item.label}
@@ -80,7 +80,7 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={() => onOpenQuote()}
-            className="whitespace-nowrap rounded border border-[#6b4423] bg-white px-4 py-1.5 text-xs font-bold text-[#6b4423] hover:bg-[#6b4423] hover:text-white sm:text-sm"
+            className="whitespace-nowrap rounded border border-[#1d3557] bg-white px-4 py-1.5 text-xs font-bold text-[#1d3557] hover:bg-[#1d3557] hover:text-white sm:text-sm"
           >
             Request Quote
           </button>
@@ -88,7 +88,7 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex items-center justify-center rounded border border-[#d8ccb8] p-2 text-[#3b3229] lg:hidden"
+            className="inline-flex items-center justify-center rounded border border-[#d6cfc2] p-2 text-[#2d3748] lg:hidden"
             aria-label="Toggle menu"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -97,7 +97,7 @@ export const Header: React.FC<HeaderProps> = ({
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-[#d8ccb8] bg-[#f4ede0] px-4 py-3 lg:hidden">
+        <div className="border-t border-[#d6cfc2] bg-[#f5f1e8] px-4 py-3 lg:hidden">
           <div className="grid grid-cols-2 gap-1.5">
             {NAV_ITEMS.map((item) => (
               <button
@@ -106,8 +106,8 @@ export const Header: React.FC<HeaderProps> = ({
                 onClick={() => handleNavClick(item.id)}
                 className={`rounded px-3 py-2 text-left text-sm font-medium ${
                   currentPage === item.id
-                    ? 'bg-[#6b4423] text-white'
-                    : 'text-[#3b3229] hover:bg-white'
+                    ? 'bg-[#1d3557] text-white'
+                    : 'text-[#2d3748] hover:bg-white'
                 }`}
               >
                 {item.label}
