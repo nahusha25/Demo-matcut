@@ -45,9 +45,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         <div className="lg:col-span-6">
           <div className="border border-[#d8ccb8] bg-white p-2">
             <img
-              src="/images/pdf/img_01_1807x820.jpg"
+              src="/images/hero-tools.jpg"
               alt="MAT-CUT SOLUTIONS Cutting Tools"
-              className="h-auto w-full object-contain"
+              className="h-auto w-full object-cover"
             />
           </div>
         </div>
