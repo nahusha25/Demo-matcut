@@ -7,6 +7,39 @@ interface HeroSectionProps {
   onOpenQuote: (prefillItem?: string) => void;
 }
 
+const HERO_IMAGES = [
+  {
+    src: '/images/pdf/img_54_656x437.jpg',
+    alt: 'BFW 5-Axis VMC Manufacturing Floor',
+    caption: 'BFW 5-Axis VMC',
+  },
+  {
+    src: '/images/pdf/img_48_598x724.jpg',
+    alt: 'ANCA MX5 Linear 6-Axis CNC Grinder',
+    caption: 'ANCA MX5 Linear',
+  },
+  {
+    src: '/images/pdf/img_44_640x731.jpg',
+    alt: 'FANUC Robocut Alpha-C400iB Wire EDM',
+    caption: 'FANUC Robocut Wire EDM',
+  },
+  {
+    src: '/images/pdf/img_59_850x960.jpg',
+    alt: 'Zoller Smart Check 450 Metrology Lab',
+    caption: 'Zoller Smart Check 450',
+  },
+  {
+    src: '/images/pdf/img_46_640x720.jpg',
+    alt: 'Okamoto ACC-450DXA Surface Grinder',
+    caption: 'Okamoto Surface Grinder',
+  },
+  {
+    src: '/images/pdf/img_55_697x709.jpg',
+    alt: 'Nikon Optical Quality Lab',
+    caption: 'Nikon Optical QC Lab',
+  },
+];
+
 export const HeroSection: React.FC<HeroSectionProps> = ({
   onNavigate,
   onOpenQuote,
@@ -46,14 +79,28 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         </div>
 
         <div className="lg:col-span-6">
-          <div className="border border-[#d6cfc2] bg-white p-2">
-            <img
-              src="/images/pdf/img_54_656x437.jpg"
-              alt="MATCUT SOLUTIONS CNC Manufacturing Floor"
-              className="max-h-[290px] w-full object-cover object-center"
-            />
+          <div className="overflow-hidden border border-[#d6cfc2] bg-white p-2">
+            <div className="relative overflow-hidden">
+              <div className="animate-marquee gap-3">
+                {[...HERO_IMAGES, ...HERO_IMAGES].map((img, idx) => (
+                  <div
+                    key={`${img.caption}-${idx}`}
+                    className="w-64 shrink-0 overflow-hidden border border-[#e2ddd2] bg-[#faf8f2]"
+                  >
+                    <img
+                      src={img.src}
+                      alt={img.alt}
+                      className="h-56 w-full object-cover object-center"
+                    />
+                    <p className="px-2.5 py-1.5 text-center text-[11px] font-semibold text-[#1f2933]">
+                      {img.caption}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
             <p className="pt-2 text-center text-xs font-medium text-[#4a5568]">
-              MATCUT CNC Manufacturing Floor · 5-Axis VMC, ANCA &amp; FANUC Robocut Bays
+              MATCUT CNC Manufacturing Floor · 5-Axis VMC, ANCA, FANUC Robocut &amp; Zoller QC
             </p>
           </div>
         </div>
