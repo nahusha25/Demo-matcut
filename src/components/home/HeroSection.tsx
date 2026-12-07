@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { PageRoute } from '../Header';
 import { COMPANY_INFO } from '../../data/company';
@@ -70,7 +70,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   onOpenQuote,
 }) => {
   const [activeIdx, setActiveIdx] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
   const current = HERO_SLIDES[activeIdx];
+
+  useEffect(() => {
+    if (isPaused) return;
+    const timer = window.setInterval(() => {
+      setActiveIdx((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 3000);
+    return () => window.clearInterval(timer);
+  }, [isPaused, activeIdx]);
 
   const prevSlide = () => {
     setActiveIdx((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
@@ -115,8 +124,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </p>
         </div>
 
-        {/* Right: Manual Click Image Carousel */}
-        <div className="lg:col-span-6">
+        {/* Right: Manual Click + 3s Auto-Scroll Image Carousel */}
+        <div
+          className="lg:col-span-6"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+        >
           <div className="border border-[#d6cfc2] bg-white p-2">
             <div className="relative overflow-hidden bg-[#1f2933]">
               <img
