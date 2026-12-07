@@ -175,7 +175,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <div className="overflow-hidden rounded-xl border border-[#142640] bg-[#1d3557] shadow-2xl">
                 <div className="relative">
                   <img
-                    src="/assets/matcut_web/images/hero-tools.jpg"
+                    src="/files/matcut_media/hero_tools_studio.jpg"
                     alt={`${settings.company_name} Precision Cutting Tools`}
                     className="h-56 w-full object-cover object-center sm:h-64 lg:h-[280px] xl:h-[310px]"
                     loading="eager"
