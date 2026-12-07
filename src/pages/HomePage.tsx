@@ -6,7 +6,6 @@ import { ProductShowcase } from '../components/home/ProductShowcase';
 import { PlantBaySwitcher } from '../components/home/PlantBaySwitcher';
 import { ServicesOverview } from '../components/home/ServicesOverview';
 import { StatsAndSectors } from '../components/home/StatsAndSectors';
-import { TestimonialsGrid } from '../components/TestimonialsGrid';
 
 interface HomePageProps {
   onNavigate: (page: PageRoute, categorySlug?: string) => void;
@@ -25,7 +24,6 @@ export const HomePage: React.FC<HomePageProps> = ({
       <PlantBaySwitcher onNavigate={onNavigate} />
       <ServicesOverview onNavigate={onNavigate} onOpenQuote={onOpenQuote} />
       <StatsAndSectors section="stats" onNavigate={onNavigate} />
-      <TestimonialsGrid variant="home" />
       <StatsAndSectors
         section="sectors"
         onNavigate={onNavigate}

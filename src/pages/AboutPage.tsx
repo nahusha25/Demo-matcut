@@ -7,7 +7,6 @@ import {
   MAJOR_CUSTOMERS,
 } from '../data/company';
 import { CustomerLogoBadge } from '../components/CustomerLogoBadge';
-import { TestimonialsGrid } from '../components/TestimonialsGrid';
 
 interface AboutPageProps {
   onOpenQuote: (prefillItem?: string) => void;
@@ -99,15 +98,23 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenQuote }) => {
           </div>
         </section>
 
-        {/* Major Customers (Page 4) */}
         <section>
-          <div className="mb-6">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#1d3557]">
-              Long-Standing Partnerships
-            </p>
-            <h2 className="mt-1 text-2xl font-extrabold text-slate-900">
-              Major Customers
-            </h2>
+          <div className="mb-6 flex items-center justify-between">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-[#1d3557]">
+                Long-Standing Partnerships
+              </p>
+              <h2 className="mt-1 text-2xl font-extrabold text-slate-900">
+                Major Customers
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={() => onOpenQuote()}
+              className="rounded-xl bg-[#1d3557] px-4 py-2 text-xs font-bold text-white hover:bg-[#142640]"
+            >
+              Partner With Us
+            </button>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
             {MAJOR_CUSTOMERS.map((c) => (
@@ -121,8 +128,6 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenQuote }) => {
             ))}
           </div>
         </section>
-
-        <TestimonialsGrid variant="about" onOpenQuote={() => onOpenQuote()} />
       </div>
     </div>
   );

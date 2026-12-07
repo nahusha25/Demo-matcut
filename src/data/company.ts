@@ -73,51 +73,6 @@ export const MAJOR_CUSTOMERS: CustomerItem[] = [
   { name: 'TITAN AEROSPACE', sector: 'Aerospace & Defence', logo: '/images/customers/titan-aerospace.png' },
 ];
 
-/**
- * Set SHOW_TESTIMONIALS to false to hide the Customer Testimonials section
- * until client-approved quotes are added below.
- */
-export const SHOW_TESTIMONIALS = true;
+export const SHOW_TESTIMONIALS = false;
 
-export const CUSTOMER_TESTIMONIALS: TestimonialItem[] = [
-  {
-    id: 'test-1',
-    quote:
-      'MATCUT SOLUTIONS consistently delivers tight-tolerance PCD reamers and solid carbide drills that hold bore accuracy across high-volume shifts. Their Zoller inspection reports give our quality team complete confidence.',
-    author: 'Senior Tooling Engineer',
-    role: 'Production & Tooling',
-    company: 'Tier-1 Automotive Powertrain Plant',
-    sector: 'Automotive Industry',
-    productUsed: 'PCD Reamers & Solid Carbide Drills',
-  },
-  {
-    id: 'test-2',
-    quote:
-      'Their re-tipping and re-grinding turnaround significantly reduced our per-component tooling cost without compromising surface finish. Every reconditioned cutter performs like a fresh tool.',
-    author: 'Head of Manufacturing',
-    role: 'Machining Operations',
-    company: 'Precision Steering & Chassis Supplier',
-    sector: 'Automotive & Small Part Machining',
-    productUsed: 'Re-Tipping & Re-Grinding Services',
-  },
-  {
-    id: 'test-3',
-    quote:
-      'For complex aerospace and electronics housings, MATCUT custom-engineered our step drills, special gauges, and fixtures on schedule. Their technical team supports us right from trial to steady-state production.',
-    author: 'Quality & Process Lead',
-    role: 'NPD & Supplier Quality',
-    company: 'Precision Electronics & Aerospace Partner',
-    sector: 'Aerospace & Electronics',
-    productUsed: 'Special Gauges, Fixtures & Micro Carbide Endmills',
-  },
-  {
-    id: 'test-4',
-    quote:
-      'Having PCD, Carbide, Tool Holders, and Jigs & Fixtures under one ISO 9001:2015 certified roof has simplified our vendor management and improved machine uptime across multiple lines.',
-    author: 'Procurement & Tool Room Manager',
-    role: 'Central Tool Room',
-    company: 'Industrial & Defence Component Manufacturer',
-    sector: 'Defence & Industrial',
-    productUsed: 'CBN Inserts & Indexable Tool Holders',
-  },
-];
+export const CUSTOMER_TESTIMONIALS: TestimonialItem[] = [];

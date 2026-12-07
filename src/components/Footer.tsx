@@ -60,20 +60,20 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote }) => {
                 <button
                   type="button"
                   onClick={() => onNavigate('services')}
-                  className="inline-flex items-center gap-2 text-slate-400 hover:text-white"
+                  className="inline-flex items-start gap-2 text-left text-slate-400 hover:text-white"
                 >
-                  <Wrench className="h-3.5 w-3.5 text-[#d4a64a]" />
-                  Re-Lapping, Re-Tipping &amp; Re-Grinding
+                  <Wrench className="mt-1 h-3.5 w-3.5 shrink-0 text-[#d4a64a]" />
+                  <span>Re-Lapping, Re-Tipping &amp; Re-Grinding</span>
                 </button>
               </li>
               <li>
                 <button
                   type="button"
                   onClick={() => onNavigate('machinery')}
-                  className="inline-flex items-center gap-2 text-slate-400 hover:text-white"
+                  className="inline-flex items-start gap-2 text-left text-slate-400 hover:text-white"
                 >
-                  <Factory className="h-3.5 w-3.5 text-[#d4a64a]" />
-                  Machinery &amp; Quality Lab (Zoller / ANCA / Fanuc)
+                  <Factory className="mt-1 h-3.5 w-3.5 shrink-0 text-[#d4a64a]" />
+                  <span>Machinery &amp; Quality Lab (Zoller / ANCA / Fanuc)</span>
                 </button>
               </li>
               <li>
@@ -145,7 +145,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote }) => {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="container-x flex flex-col items-center justify-between gap-2 py-5 text-xs text-slate-400 sm:flex-row">
+        <div className="container-x flex flex-col items-center justify-between gap-2 py-5 pb-16 text-xs text-slate-400 sm:flex-row sm:pb-5 sm:pr-40">
           <p>© {new Date().getFullYear()} {COMPANY_INFO.name}. All rights reserved.</p>
           <p>ISO 9001:2015 Certified · 28,500 sq.ft RCC Plant · 23+ States Served</p>
         </div>
