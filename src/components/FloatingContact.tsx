@@ -14,10 +14,10 @@ export const FloatingContact: React.FC<FloatingContactProps> = ({ onOpenQuote })
       <button
         type="button"
         onClick={onOpenQuote}
-        className="group flex items-center gap-2 rounded-full bg-matcut-gold px-4 py-3 text-sm font-bold text-matcut-steel-darker shadow-lg transition-all hover:scale-105 hover:bg-matcut-gold-dark focus:outline-none focus:ring-2 focus:ring-matcut-gold focus:ring-offset-2"
+        className="group flex items-center gap-2 rounded-full bg-[#6b4423] px-4 py-3 text-sm font-bold text-white shadow-lg transition-all hover:scale-105 hover:bg-[#523319] focus:outline-none focus:ring-2 focus:ring-[#6b4423] focus:ring-offset-2"
         aria-label="Request a Quote"
       >
-        <MessageSquareQuote className="h-5 w-5" />
+        <MessageSquareQuote className="h-5 w-5 text-[#d4a64a]" />
         <span className="hidden sm:inline">Quick Quote</span>
       </button>
     </aside>

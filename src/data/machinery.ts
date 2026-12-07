@@ -166,7 +166,7 @@ export const DEPARTMENT_MACHINES: MachineSpec[] = [
     name: 'Rollomatic & Widma Fleet',
     model: '4× Rollomatic + 1× Widma',
     make: 'Rollomatic / Widma',
-    image: '/images/pdf/img_52_640x377.jpg',
+    image: '',
     specs: [
       '4 Rollomatic CNC grinding machines for micro & precision carbide tools',
       '1 Widma CNC tool & cutter grinder',
@@ -258,7 +258,7 @@ export const DEPARTMENT_MACHINES: MachineSpec[] = [
     name: 'Keyence CCD & Laser Micrometers',
     model: 'LS-7601, LS-7070M, LS-C3A, LS-C3AM, LS-H1W CCD',
     make: 'KEYENCE (Japan)',
-    image: '/images/pdf/img_60_248x172.jpg',
+    image: '',
     specs: [
       'Ultra-high-speed non-contact outer diameter measurement',
       'Sub-micron repeatability for micro drills & carbide blanks',

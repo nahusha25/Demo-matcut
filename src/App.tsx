@@ -21,11 +21,19 @@ const VALID_PAGES: PageRoute[] = [
   'contact',
 ];
 
+const PAGE_TITLES: Record<PageRoute, string> = {
+  home: 'MATCUT SOLUTIONS | Precision Cutting Tools, Gauges & Fixtures',
+  products: 'Products | MATCUT SOLUTIONS',
+  services: 'Services | MATCUT SOLUTIONS',
+  machinery: 'Machinery & QC | MATCUT SOLUTIONS',
+  sectors: 'Sectors | MATCUT SOLUTIONS',
+  about: 'About Us | MATCUT SOLUTIONS',
+  contact: 'Contact | MATCUT SOLUTIONS',
+};
+
 function parseLocation(): { page: PageRoute; categorySlug: string } {
   const path = window.location.pathname.replace(/\/+$/, '') || '/';
-  if (path === '/') {
-    return { page: 'home', categorySlug: 'all' };
-  }
+  if (path === '/') return { page: 'home', categorySlug: 'all' };
   const parts = path.slice(1).split('/');
   const first = parts[0] as PageRoute;
   if (VALID_PAGES.includes(first)) {
@@ -53,6 +61,10 @@ export function App() {
   const [quotePrefill, setQuotePrefill] = useState<string>('');
 
   useEffect(() => {
+    document.title = PAGE_TITLES[currentPage];
+  }, [currentPage]);
+
+  useEffect(() => {
     const onPopState = () => {
       const next = parseLocation();
       setCurrentPage(next.page);
@@ -65,11 +77,9 @@ export function App() {
   const handleNavigate = useCallback((page: PageRoute, categorySlug?: string) => {
     const nextCategory = page === 'products' ? categorySlug || 'all' : 'all';
     const nextPath = buildPath(page, nextCategory);
-
     if (window.location.pathname !== nextPath) {
       window.history.pushState({ page, categorySlug: nextCategory }, '', nextPath);
     }
-
     setCurrentPage(page);
     setSelectedCategory(nextCategory);
     window.scrollTo({ top: 0, behavior: 'smooth' });

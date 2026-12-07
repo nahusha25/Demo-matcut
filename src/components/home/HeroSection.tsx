@@ -40,6 +40,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               Send Inquiry
             </button>
           </div>
+          <p className="border-t border-[#d8ccb8] pt-3 text-xs font-semibold text-[#574b3e]">
+            Est. 2006 · ~1,000 Products · ~2,600 Customers · 23+ States · 28,500 sq.ft RCC Plant
+          </p>
         </div>
 
         <div className="lg:col-span-6">
@@ -47,7 +50,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <img
               src="/images/hero-tools.jpg"
               alt="MATCUT SOLUTIONS Cutting Tools"
-              className="h-auto w-full object-cover"
+              className="max-h-[320px] w-full object-cover object-center"
             />
           </div>
         </div>

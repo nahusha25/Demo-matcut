@@ -31,14 +31,16 @@ export const ProductShowcase: React.FC<ProductShowcaseProps> = ({
               key={cat.id}
               className="flex flex-col gap-4 border border-[#d8ccb8] bg-[#faf6ee] p-4 sm:flex-row"
             >
-              <div className="flex h-28 w-full shrink-0 items-center justify-center border border-[#e2d8c5] bg-white p-2 sm:w-32">
-                <img
-                  src={cat.heroImage}
-                  alt={cat.name}
-                  className="max-h-full max-w-full object-contain"
-                  loading="lazy"
-                />
-              </div>
+              {cat.heroImage && (
+                <div className="flex h-28 w-full shrink-0 items-center justify-center border border-[#e2d8c5] bg-white p-2 sm:w-32">
+                  <img
+                    src={cat.heroImage}
+                    alt={cat.name}
+                    className="max-h-full max-w-full object-contain"
+                    loading="lazy"
+                  />
+                </div>
+              )}
               <div className="flex flex-1 flex-col justify-between">
                 <div>
                   <h3 className="text-base font-bold text-[#2b241d]">{cat.name}</h3>

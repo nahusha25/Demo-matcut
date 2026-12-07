@@ -59,14 +59,16 @@ export const MachineryPage: React.FC = () => {
               key={m.id}
               className="flex flex-col overflow-hidden rounded-2xl border border-[#d8ccb8] bg-[#faf6ee] shadow-xs sm:flex-row"
             >
-              <div className="flex h-56 w-full shrink-0 items-center justify-center bg-slate-100 sm:h-auto sm:w-52">
-                <img
-                  src={m.image}
-                  alt={m.name}
-                  className="h-full w-full object-cover"
-                  loading="lazy"
-                />
-              </div>
+              {m.image && (
+                <div className="flex h-56 w-full shrink-0 items-center justify-center bg-slate-100 sm:h-auto sm:w-52">
+                  <img
+                    src={m.image}
+                    alt={m.name}
+                    className="h-full w-full object-cover"
+                    loading="lazy"
+                  />
+                </div>
+              )}
               <div className="flex flex-1 flex-col justify-between p-5">
                 <div>
                   {m.make && (

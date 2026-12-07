@@ -113,14 +113,16 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                     key={sub.name}
                     className="flex flex-col overflow-hidden rounded-xl border border-[#d8ccb8] bg-[#faf6ee] transition-shadow hover:shadow-md"
                   >
-                    <div className="flex h-48 items-center justify-center border-b border-slate-100 bg-slate-50 p-4">
-                      <img
-                        src={sub.image}
-                        alt={sub.name}
-                        className="max-h-full max-w-full object-contain"
-                        loading="lazy"
-                      />
-                    </div>
+                    {sub.image && (
+                      <div className="flex h-48 items-center justify-center border-b border-slate-100 bg-slate-50 p-4">
+                        <img
+                          src={sub.image}
+                          alt={sub.name}
+                          className="max-h-full max-w-full object-contain"
+                          loading="lazy"
+                        />
+                      </div>
+                    )}
                     <div className="flex flex-1 flex-col justify-between p-4">
                       <div>
                         <h3 className="text-base font-bold text-slate-900">

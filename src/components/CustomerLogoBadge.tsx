@@ -18,12 +18,12 @@ export const CustomerLogoBadge: React.FC<CustomerLogoBadgeProps> = ({
   if (variant === 'marquee') {
     return (
       <div className="group flex w-44 shrink-0 flex-col items-center justify-center px-3 py-2 text-center select-none">
-        <div className="flex h-12 w-36 items-center justify-center">
+        <div className="flex h-12 w-36 items-center justify-center px-2">
           {logo && !imgError ? (
             <img
               src={logo}
               alt={`${name} logo`}
-              className="max-h-11 max-w-full object-contain opacity-90 transition-all duration-300 group-hover:scale-105 group-hover:opacity-100"
+              className="max-h-9 max-w-[124px] object-contain opacity-90 transition-all duration-300 group-hover:scale-105 group-hover:opacity-100"
               onError={() => setImgError(true)}
               loading="lazy"
             />
